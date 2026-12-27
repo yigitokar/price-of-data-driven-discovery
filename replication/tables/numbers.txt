@@ -1,0 +1,64 @@
+one question N=100000 m=5000 runs=10000 predicted (always) 0.635
+   always   asks 1.000 exact 0.627 completed 0.643 split 0.133 se 0.005 | names and confirms: exact 0.627 completed 0.643 split 0.133 kept 2500
+   t>1.645  asks 0.779 exact 0.418 completed 0.431 split 0.133 se 0.006 | names and confirms: exact 0.326 completed 0.336 split 0.103 kept 687
+one question N=1000000 m=20000 runs=10000 predicted (always) 0.689
+   always   asks 1.000 exact 0.688 completed 0.692 split 0.098 se 0.005 | names and confirms: exact 0.688 completed 0.692 split 0.098 kept 2500
+   t>1.645  asks 0.796 exact 0.446 completed 0.453 split 0.098 se 0.006 | names and confirms: exact 0.355 completed 0.361 split 0.078 kept 531
+one question N=10000000 m=100000 runs=10000 predicted (always) 0.752
+   always   asks 1.000 exact 0.760 completed 0.764 split 0.084 se 0.005 | names and confirms: exact 0.760 completed 0.764 split 0.084 kept 2500
+   t>1.645  asks 0.808 exact 0.453 completed 0.457 split 0.083 se 0.006 | names and confirms: exact 0.366 completed 0.369 split 0.067 kept 286
+one question N=100000000 m=600000 runs=10000 predicted (always) 0.788
+   always   asks 1.000 exact 0.793 completed 0.794 split 0.076 se 0.005 | names and confirms: exact 0.793 completed 0.794 split 0.076 kept 2500
+   t>1.645  asks 0.807 exact 0.462 completed 0.460 split 0.077 se 0.006 | names and confirms: exact 0.372 completed 0.371 split 0.062 kept 168
+one question N=2000 m=1000 runs=10000 predicted (always) 0.613
+   always   asks 1.000 exact 0.607 completed 0.718 split 0.526 se 0.005 | names and confirms: exact 0.607 completed 0.718 split 0.526 kept 2500
+   t>1.645  asks 0.554 exact 0.432 completed 0.572 split 0.525 se 0.007 | names and confirms: exact 0.239 completed 0.317 split 0.291 kept 412
+one question N=10000 m=5000 runs=10000 predicted (always) 0.695
+   always   asks 1.000 exact 0.685 completed 0.756 split 0.538 se 0.005 | names and confirms: exact 0.685 completed 0.756 split 0.538 kept 2500
+   t>1.645  asks 0.544 exact 0.509 completed 0.599 split 0.543 se 0.007 | names and confirms: exact 0.277 completed 0.326 split 0.296 kept 252
+one question N=100000 m=50000 runs=10000 predicted (always) 0.755
+   always   asks 1.000 exact 0.749 completed 0.778 split 0.547 se 0.005 | names and confirms: exact 0.749 completed 0.778 split 0.547 kept 2500
+   t>1.645  asks 0.550 exact 0.563 completed 0.606 split 0.548 se 0.007 | names and confirms: exact 0.309 completed 0.334 split 0.302 kept 165
+size two-point 40000
+   always                 asks 1.000 exact 0.0498 completed 0.0454 split 0.0479 se 0.0011
+   t>0.5                  asks 0.309 exact 0.0470 completed 0.0448 split 0.0471 se 0.0020
+   t>1.645                asks 0.047 exact 0.0434 completed 0.0466 split 0.0476 se 0.0050
+   adversary (parity)     asks 0.076 exact 0.0454 completed 0.0450 split 0.0440 se 0.0040
+   hides big wins (t<1)   asks 0.841 exact 0.0500 completed 0.0472 split 0.0484 se 0.0012
+size skewed-5-point 40000
+   always                 asks 1.000 exact 0.0518 completed 0.0457 split 0.0447 se 0.0011
+   t>0.5                  asks 0.307 exact 0.0508 completed 0.0449 split 0.0465 se 0.0020
+   t>1.645                asks 0.051 exact 0.0482 completed 0.0482 split 0.0487 se 0.0048
+   adversary (parity)     asks 0.081 exact 0.0575 completed 0.0444 split 0.0466 se 0.0038
+   low variance & t>0     asks 0.076 exact 0.0486 completed 0.0539 split 0.0555 se 0.0039
+   hides big wins (t<1)   asks 0.842 exact 0.0506 completed 0.0443 split 0.0444 se 0.0012
+size rare-loss 40000
+   always                 asks 1.000 exact 0.0502 completed 0.0557 split 0.0558 se 0.0011
+   t>0.5                  asks 0.309 exact 0.0526 completed 0.0581 split 0.0528 se 0.0020
+   t>1.645                asks 0.048 exact 0.0556 completed 0.0613 split 0.0639 se 0.0050
+   adversary (parity)     asks 0.078 exact 0.0519 completed 0.0612 split 0.0567 se 0.0039
+   low variance & t>0     asks 0.397 exact 0.0521 completed 0.0580 split 0.0531 se 0.0017
+   hides big wins (t<1)   asks 0.839 exact 0.0476 completed 0.0562 split 0.0565 se 0.0012
+unstable c=0 asked 41676 limit 0.0500 corrected 0.0511 upper 0.0432 (se 0.0011, 0.0010) | tilt 0.0566 (se 0.0039, 3200 cases)
+unstable c=-1 asked 16096 limit 0.1308 corrected 0.1189 upper 0.0986 (se 0.0026, 0.0023) | tilt 0.0408 (se 0.0036, 3575 cases)
+unstable c=-2 asked 5818 limit 0.3666 corrected 0.2783 upper 0.2241 (se 0.0059, 0.0055) | tilt 0.0477 (se 0.0037, 3461 cases)
+unstable c=-3 asked 4175 limit 0.5120 corrected 0.3006 upper 0.2331 (se 0.0071, 0.0065) | tilt 0.0560 (se 0.0038, 3288 cases)
+limit {'h': np.float64(3.5), 'K': np.float64(1.0), 'named': np.float64(0.968204), 'tilt': np.float64(0.755806), 'split': np.float64(0.634728), 'bonferroni': np.float64(0.968204), 'false_tilt': np.float64(0.0), 'return_median': np.float64(0.04998), 'return_mean': np.float64(0.04998)} reruns for 60 kept 1200.0
+limit {'h': np.float64(3.5), 'K': np.float64(24.0), 'named': np.float64(0.91373), 'tilt': np.float64(0.661349), 'split': np.float64(0.533341), 'bonferroni': np.float64(0.732169), 'false_tilt': np.float64(0.00385), 'return_median': np.float64(0.03082), 'return_mean': np.float64(0.0302)} reruns for 60 kept 1900.0
+limit {'h': np.float64(3.5), 'K': np.float64(120.0), 'named': np.float64(0.805297), 'tilt': np.float64(0.507821), 'split': np.float64(0.372681), 'bonferroni': np.float64(0.55803), 'false_tilt': np.float64(0.009713), 'return_median': np.float64(0.006782), 'return_mean': np.float64(0.009233)} reruns for 60 kept 8800.0
+limit {'h': np.float64(3.5), 'K': np.float64(1000.0), 'named': np.float64(0.598284), 'tilt': np.float64(0.310033), 'split': np.float64(0.187452), 'bonferroni': np.float64(0.344328), 'false_tilt': np.float64(0.020071), 'return_median': np.float64(0.000983), 'return_mean': np.float64(0.001296)} reruns for 60 kept 61000.0
+limit {'h': np.float64(3.5), 'K': np.float64(10000.0), 'named': np.float64(0.369318), 'tilt': np.float64(0.158765), 'split': np.float64(0.074395), 'bonferroni': np.float64(0.177322), 'false_tilt': np.float64(0.031622), 'return_median': np.float64(0.0001219), 'return_mean': np.float64(0.0001541)} reruns for 60 kept 492000.0
+limit {'h': np.float64(5.0), 'K': np.float64(1.0), 'named': np.float64(0.999603), 'tilt': np.float64(0.985842), 'split': np.float64(0.942176), 'bonferroni': np.float64(0.999603), 'false_tilt': np.float64(0.0), 'return_median': np.float64(0.04998), 'return_mean': np.float64(0.04998)} reruns for 60 kept 1200.0
+limit {'h': np.float64(5.0), 'K': np.float64(24.0), 'named': np.float64(0.996157), 'tilt': np.float64(0.966218), 'split': np.float64(0.891638), 'bonferroni': np.float64(0.982549), 'false_tilt': np.float64(0.000193), 'return_median': np.float64(0.02976), 'return_mean': np.float64(0.02954)} reruns for 60 kept 2000.0
+limit {'h': np.float64(5.0), 'K': np.float64(120.0), 'named': np.float64(0.986516), 'tilt': np.float64(0.924531), 'split': np.float64(0.79021), 'bonferroni': np.float64(0.949475), 'false_tilt': np.float64(0.000679), 'return_median': np.float64(0.005848), 'return_mean': np.float64(0.008345)} reruns for 60 kept 10000.0
+limit {'h': np.float64(5.0), 'K': np.float64(1000.0), 'named': np.float64(0.950706), 'tilt': np.float64(0.827097), 'split': np.float64(0.593247), 'bonferroni': np.float64(0.863344), 'false_tilt': np.float64(0.002424), 'return_median': np.float64(0.000719), 'return_mean': np.float64(0.001024)} reruns for 60 kept 83000.0
+limit {'h': np.float64(5.0), 'K': np.float64(10000.0), 'named': np.float64(0.86407), 'tilt': np.float64(0.674912), 'split': np.float64(0.37104), 'bonferroni': np.float64(0.716259), 'false_tilt': np.float64(0.006821), 'return_median': np.float64(7.754e-05), 'return_mean': np.float64(0.0001085)} reruns for 60 kept 774000.0
+search N=4000 m=1200 runs=3840, 960: exact 0.492 completed 0.587 split 0.533 bonf 0.777 se<= 0.008; same data: exact-split -0.041 (0.009) completed-split 0.054 (0.008) exact-bonferroni -0.285 (0.008) | asks 0.97, return median 0.0649 mean 0.1542, reruns median 925 mean 2387, reached 60 among asked 0.92 | null: asks 0.53 n=506 exact 0.0652 completed 0.0395 split 0.0619 se 0.0097 bonferroni 0.0375, given t > 1.645 0.0705
+search N=20000 m=8000 runs=3840, 960: exact 0.516 completed 0.599 split 0.543 bonf 0.779 se<= 0.008; same data: exact-split -0.027 (0.009) completed-split 0.056 (0.008) exact-bonferroni -0.263 (0.008) | asks 0.95, return median 0.0259 mean 0.0391, reruns median 2320 mean 3924, reached 60 among asked 0.89 | null: asks 0.56 n=534 exact 0.0412 completed 0.0524 split 0.0385 se 0.0094 bonferroni 0.0427, given t > 1.645 0.0759
+search N=100000 m=22000 runs=3840, 960: exact 0.551 completed 0.601 split 0.532 bonf 0.769 se<= 0.008; same data: exact-split 0.019 (0.008) completed-split 0.069 (0.008) exact-bonferroni -0.218 (0.007) | asks 0.98, return median 0.0244 mean 0.0352, reruns median 2457 mean 4372, reached 60 among asked 0.84 | null: asks 0.54 n=523 exact 0.0612 completed 0.0612 split 0.0429 se 0.0095 bonferroni 0.0479, given t > 1.645 0.0888
+search N=1000000 m=70000 runs=3840, 960: exact 0.535 completed 0.560 split 0.534 bonf 0.761 se<= 0.008; same data: exact-split 0.001 (0.009) completed-split 0.026 (0.009) exact-bonferroni -0.226 (0.007) | asks 0.99, return median 0.0243 mean 0.0354, reruns median 2472 mean 4793, reached 60 among asked 0.79 | null: asks 0.52 n=500 exact 0.0520 completed 0.0520 split 0.0579 se 0.0097 bonferroni 0.0427, given t > 1.645 0.0815
+program search, secret 2000, effect: names a true effect and confirms, 400 runs | plain exact 0.102 (0.015) completed 0.138 (0.017) return 0.138 (0.011) | weighted exact 0.107 (0.016) completed 0.142 (0.017) return 0.147 (0.011) | split 0.242 (0.021) Bonferroni 0.297 (0.023)
+program search, secret 2000, no effect: rejects, 400 runs | plain exact 0.058 (0.012) completed 0.062 (0.012) return 0.135 (0.010) | weighted exact 0.052 (0.011) completed 0.045 (0.010) return 0.164 (0.011) | split 0.045 (0.010) Bonferroni 0.020 (0.007)
+program search, secret 5000, effect: names a true effect and confirms, 208 runs | plain exact 0.034 (0.013) completed 0.058 (0.016) return 0.014 (0.004) | weighted exact 0.048 (0.015) completed 0.115 (0.022) return 0.027 (0.004) | split 0.250 (0.030) Bonferroni 0.389 (0.034)
+weighted reruns h=2.5: 6000 cases, plain 0.196 weighted 0.293 (se 0.006) return 0.072 -> 0.133
+weighted reruns h=0: 6000 cases, plain 0.048 weighted 0.049 (se 0.006) return 0.045 -> 0.107

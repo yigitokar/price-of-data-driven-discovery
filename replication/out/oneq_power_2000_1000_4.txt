@@ -1,0 +1,7 @@
+# two-point N=2000 secret=1000 h=2.5 l=0.681 runs=2500 proposals=2500 theory_always=0.613
+# agent;asked;exact;completed;split;kept
+always;2500;1494;1794;1306;2500.0
+t>0.5;2224;1117;1421;1155;1224.5
+t>1.645;1375;573;777;710;431.2
+adversary (parity);1251;528;691;653;465.0
+hides big wins (t<1);544;230;327;288;1961.7

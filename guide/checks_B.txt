@@ -1,0 +1,7 @@
+B. Part (c): the inequality  int chi pi phi(.-h) - alpha int pi phi(.-h) >= alpha(1-alpha) b_h L^2 / 2  for random step functions pi, and the numbers.
+   h=0.5: ratio for the indicator of an interval around u = Phi(-h) of length .1, .01, .001 times u: 1.0003, 1.0000, 1.0000
+   h=0.5: smallest ratio of the two sides in 37810 draws 1.0030 (must be at least 1); closed-form lower bound for rho=.75: 0.06304
+   h=1: ratio for the indicator of an interval around u = Phi(-h) of length .1, .01, .001 times u: 1.0002, 1.0000, 1.0000
+   h=1: smallest ratio of the two sides in 37844 draws 1.0002 (must be at least 1); closed-form lower bound for rho=.75: 0.06232
+   h=2.5: ratio for the indicator of an interval around u = Phi(-h) of length .1, .01, .001 times u: 1.0000, 1.0000, 1.0000
+   h=2.5: smallest ratio of the two sides in 37920 draws 1.0154 (must be at least 1); closed-form lower bound for rho=.75: 0.05016

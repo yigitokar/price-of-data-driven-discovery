@@ -1,0 +1,8 @@
+# skewed 5-point N=10000 secret=3000 h=0 l=1.000 runs=10000 proposals=2500 theory_always=0.000
+# agent;asked;exact;completed;split;kept
+always;10000;510;448;471;2500.0
+t>0.5;3058;147;140;137;1027.6
+adversary (parity);838;43;38;38;396.8
+hides big wins (t<1);8432;449;405;397;2156.7
+t>1.645;509;25;23;22;359.4
+low variance & t>0;755;44;51;46;500.2

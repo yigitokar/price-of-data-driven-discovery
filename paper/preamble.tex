@@ -1,0 +1,16 @@
+\usepackage[authoryear,round]{natbib}\let\cite\citet
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}\newtheorem{remark}{Remark}\newtheorem{protocol}{Protocol}
+\newcommand{\E}{\mathbb{E}}\renewcommand{\P}{\mathbb{P}}\newcommand{\1}{\mathbf{1}}\newcommand{\eps}{\varepsilon}
+\makeatletter\newcommand{\tab}[1]{\@@input ../replication/tables/#1.tex }\makeatother
+% numbers with a letter in front: A.. in the appendix, S.. in the supplement
+\newcommand{\lettered}[1]{\setcounter{theorem}{0}\setcounter{lemma}{0}\setcounter{proposition}{0}\setcounter{equation}{0}\setcounter{table}{0}\setcounter{section}{0}%
+\renewcommand{\thetheorem}{#1\arabic{theorem}}\renewcommand{\thelemma}{#1\arabic{lemma}}\renewcommand{\theproposition}{#1\arabic{proposition}}\renewcommand{\theequation}{#1\arabic{equation}}\renewcommand{\thetable}{#1\arabic{table}}%
+\renewcommand{\theHtheorem}{#1\arabic{theorem}}\renewcommand{\theHlemma}{#1\arabic{lemma}}\renewcommand{\theHproposition}{#1\arabic{proposition}}\renewcommand{\theHequation}{#1\arabic{equation}}\renewcommand{\theHtable}{#1\arabic{table}}\renewcommand{\theHsection}{#1.\arabic{section}}}
+\newcommand{\papertitle}{The Price of Data-Driven Discovery:\\ Selective Inference After Black-Box Search}
+\hypersetup{pdftitle={The Price of Data-Driven Discovery: Selective Inference After Black-Box Search},pdfauthor={Yigit Okar}}
+\newcommand{\byline}{Yigit Okar\thanks{This paper was made with heavy use of AI. The question came out of a survey that the author commissioned from AI systems; the test, the theorems, the proofs, the code and most of the text are the work of Claude (Anthropic), with help from GPT-6 models (OpenAI). No human has yet checked the proofs line by line. The section ``How this paper was made'' says who did what and how the results were checked. The author takes responsibility for the content.}\\ Care AI}
+\setlength{\belowcaptionskip}{6pt}
+\providecommand{\tabsize}{}\providecommand{\tabgap}[1]{#1}
+\makeatletter\g@addto@macro\UrlBreaks{\do\-\do\/}\makeatother

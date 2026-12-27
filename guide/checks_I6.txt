@@ -1,0 +1,2 @@
+   sums over pools: difference 39.8080 17.3712, squares about the mean 646.3989 903.1084
+   n/N=0.50 N=4e+02 m=200 l=0.500 | l m/sqrt N=5.0, l m/N=0.250 | TV0 0.58599 [0.63857] TVh 0.42100 [0.66040] LR 0.55063 [1.19625] Lam 1.80246 [4.37979] ask 0.03182 [0.29696] | t0 mean 1.64 sd 0.72 | power 0.297, simulated 0.310 (0.009), limit 0.633 | interior 0.36 | identity: z = 1.57 (numerator), 0.58 (denominator), 5000 pools

@@ -1,0 +1,3 @@
+# two-point N=10000 secret=2000 h=0 l=0.996 runs=15000 proposals=3000 theory_always=0.000
+# agent;asked;exact;completed;split;kept
+unstable;827;55;37;35;394.0

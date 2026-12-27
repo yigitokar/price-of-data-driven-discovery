@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype,enumitem,array,xr-hyper}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\externaldocument{../paper/main}
+\newcommand{\E}{\mathbb{E}}\renewcommand{\P}{\mathbb{P}}\newcommand{\1}{\mathbf{1}}
+\makeatletter\newcommand{\tabin}[1]{\@@input #1 }\makeatother
+\setlist{itemsep=2pt,topsep=3pt}\setlength{\parskip}{3pt}
+\newcommand{\hand}{\par\noindent\textbf{Redo by hand.} }\newcommand{\brk}{\par\noindent\textbf{If this fails.} }
+\hypersetup{pdftitle={Reading guide to the proof of Theorem 4},pdfauthor={Yigit Okar}}
+\title{Reading guide to the proof of Theorem \ref{t4}}
+\author{for ``The Price of Data-Driven Discovery: Selective Inference After Black-Box Search''}\date{December 2026}
+\begin{document}\maketitle
+\noindent\textbf{What this is.} A companion for someone who wants to check the proof of Theorem \ref{t4} with pen and paper. It says in which order to read, which calculations carry the argument, and where the text is shortest relative to what it claims. It does not replace the proof and does not certify it. The proof was written by AI systems and checked by other runs of AI systems. No human has checked it line by line, and it is not formalized. In the last round three such runs went through the proof with the sheet at the end and marked every line correct. After that round one passage of part (d), the step from $P_0$ to $P$ (item 7 below), was rewritten and checked separately. The runs also found several errors in an earlier version of this guide, which are corrected here. If you find an error, or a step you cannot fill, that is the result we are asking for.
+
+\noindent\textbf{What you need.} The central limit theorem for bounded summands, the Neyman--Pearson lemma, the Cauchy--Schwarz inequality, uniform integrability, and Scheff\'e's lemma or dominated convergence. Numbers refer to the working-paper version (\texttt{main.pdf}); the proof is in Appendix \ref{s:rate} and uses Lemma \ref{l:bern}, Protocol \ref{prot} and Theorem \ref{t2}.
+
+\section{The idea}
+The pool $H$ hides which rows were secret. Given the pool, only the tilt $\lambda$, the assignment of rows and the agent's seed are random, and under \eqref{reg} the variable $t=(\hat\lambda-\lambda)/\tau$ is approximately $N(0,1)$ without an effect and $N(h,1)$ with one, like the full-sample $z$-statistic. The pool itself then tells almost nothing about the effect. An agent enters only through $\pi_H(t)$, the probability that it names $q$ on a file rebuilt with the tilt that belongs to $t$, and this function is \emph{the same} with and without an effect. So the problem reduces to testing $h=0$ in the model with density proportional to $\pi_H(t)\varphi(t-h)$, and parts (a) to (c) are statements about that model. Part (d) is different: there $\tau$ and $\ell$ are of the same order, the pool is informative, and the model for $u=\lambda/\ell$ given the pool has density proportional to $\bar g(u)\exp(rY_Hu-\frac12r^2u^2)$ times the probability of naming $q$, multiplied by $e^{-hru}$ when there is an effect.
+
+\section{Reading order and map}
+\begin{center}\small\begin{tabular}{@{}l>{\raggedright}p{.27\textwidth}>{\raggedright}p{.25\textwidth}>{\raggedright\arraybackslash}p{.27\textwidth}@{}}\toprule
+Step & Where & Uses & Gives\\\midrule
+1 & Theorem \ref{t2}(a) & Protocol \ref{prot} & given the pool and $A$, $(\lambda,S,U)$ has density $\propto r_\mu(\lambda)$ relative to $K^A_{H,d}$; without $A$, relative to $K_{H,d}$\\
+2 & Lemma \ref{l:bern} & Fourier inversion & local limit theorem for indicators given their sum\\
+3 & Lemma \ref{l:pool} & CLT, condition \eqref{reg} & size of the pool; $\hat\lambda-\lambda_0$ is $\tau\,N(h,1)$\\
+4 & Lemma \ref{l:kernel} & steps 2, 3 & under $K_{H,d}$, $t\approx N(0,1)$\\
+5 & Lemma \ref{l:lr} & steps 1, 3, 4 & under $P$, $t\approx N(h,1)$; the pool is uninformative\\
+6 & display \eqref{s:power} & step 1 & power as a ratio of integrals over pools\\
+7 & parts (a), (b) & steps 2 to 6 & limit of $\pi_H$, of the power, and its upper bound\\
+8 & part (c) & steps 1, 4, 5, 6 & bound that is uniform over agents\\
+9 & part (d) & steps 1, 2; identities \eqref{s:sub}, \eqref{s:mean} from step 4; difference of means from step 8 & the case $m\approx C\sqrt N$, where the secret stays spread out\\\bottomrule
+\end{tabular}\end{center}
+Part (d) uses none of the limits in steps 3 to 5. Besides steps 1 and 2 it needs the notation at the start of Appendix \ref{s:rate}, the exact identities \eqref{s:sub} and \eqref{s:mean} in the proof of Lemma \ref{l:kernel}, Theorem \ref{t2}(c), and the difference of means at the end of part (c). If you have little time, read steps 1, 5 and 6 and part (c): they carry the claim that is new.
+
+\section{Where each assumption is used}
+\begin{center}\small\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.68\textwidth}@{}}\toprule
+$\ell m/\sqrt N\to\infty$ & Lemma \ref{l:pool}(i): $\tau/\ell\to0$, so the tilt is located much more precisely than its range. Part (d) covers one case without it: $m\approx C_0\sqrt N$ and $\ell\to\ell_0>0$.\\
+$\ell m/N\to0$ & The number of rejected rows is $o(N)$. Used in Lemma \ref{l:pool}(i)--(iv) and in Lemma \ref{l:lr}(i), where the error is of order $(\ell m/N)^{1/2}$.\\
+$n/N\to f>0$ & $1-p$ stays away from zero in Lemma \ref{l:kernel}, and $p\ell\le\ell m/n\to0$. If $f<1$, the previous line forces $\ell\to0$.\\
+$\bar g$ bounded & The envelope in Lemma \ref{l:kernel}; the constant $K_M$ in part (d).\\
+$\bar g$ continuous, positive inside & $\bar g(\lambda/\ell)/\bar g(\hat\lambda/\ell)\to1$ in Lemma \ref{l:kernel}. Nothing is assumed at $\pm1$, hence the detour over $|\hat\lambda|\le(1-\eta)\ell$.\\
+$\E_PX^2\to s^2>0$ & The curvature $I=Ns^2(1+o_P(1))$ and the scale $\tau$ in Lemmas \ref{l:pool} and \ref{l:kernel}; $r>0$ in part (d).\\
+$|X|\le1$ & The acceptance probabilities; all Taylor expansions; the CLT.\\
+$|T|>0$, $|\partial T|=0$ & Lebesgue measure. Only part (b): the limit ratio is defined; convergence of $\pi_H$ and of $\1_A$.\\
+$P_0(A)\ge\rho$ & Only parts (c) and (d).\\
+$h>0$ & Only the strict inequalities in (c) and (d). The lemmas hold for either sign of $h_N$.\\\bottomrule
+\end{tabular}\end{center}
+
+\section{The steps, and what to redo}
+\textbf{Step 1. Theorem \ref{t2}(a).} Everything rests on this identity, and it is exact. A rejected row contributes $\int\{1-c(1+\lambda X)\}dP=c\ell(1-\lambda\mu/\ell)$, because $1-c=c\ell$. So the unknown law enters only through $r_\mu(\lambda)$, which depends on $\lambda$ and on nothing else about the assignment.
+\hand Integrate out the $m-d$ rejected rows and check that what is left is proportional to $r_\mu(\lambda)g(\lambda)\prod_D(1+\lambda X)$ relative to $P^{n+d}$. This reference measure is exchangeable in the $n+d$ pool rows, so given the unordered pool the product gives the weights of the assignments. (The product itself is not symmetric: it runs over $D$ only.)
+
+\textbf{Step 2. Lemma \ref{l:bern}.} Two bounds with different roles: (i) holds for every $\lambda$ and gives the envelope, (ii) holds near $\hat\lambda$ and gives the limit.
+\hand The bound $|\psi_i(z)|^2=1-2\pi_i(1-\pi_i)(1-\cos z)$, and the constant $4/(9\pi^2)$: for $|x|\le3\pi/2$, $1-\cos x\ge4x^2/(9\pi^2)$, with equality at $3\pi/2$ (at $x=\pi$ the two sides are $2$ and $4/9$).
+
+\textbf{Step 3. Lemma \ref{l:pool}.} The one trick is in (ii). The pool is a mixture of $n$ rows from $P$ and $d$ rows with density $(1+\lambda_0X)/(1+\lambda_0\mu)$, and weighting by $1/(1+p\lambda_0X)$ undoes the tilt.
+\hand With $n=(1-p)\bar n$ and $d=p\bar n$ check that $\{(1-p)+p(1+\lambda_0X)\}/(1+p\lambda_0X)=1$, and that replacing $1/(1+\lambda_0\mu)$ by $1$ costs $O(d\ell|\mu|)=O(\ell m/\sqrt N)=o(\sqrt N)$.
+
+\textbf{Step 4. Lemma \ref{l:kernel}.} Identity \eqref{s:sub} turns the sum over all subsets into $M(\lambda)Q(\lambda)$, with $Q$ the probability that independent indicators add up to $d$. Then $\log M$ is close to a quadratic with curvature $p^2I$, uniformly on the whole range. $Q$ is shown to be flat only near $\hat\lambda$: $Q(\lambda)/Q(\hat\lambda)\to1$ for bounded $t$. For other $\lambda$ only an upper bound is used (item 3 below).
+\hand Identity \eqref{s:mean}, $\sum\pi_i-d=p(1-p)\lambda G(\lambda)$. It is what makes $Q$ flat near $\hat\lambda$: $d$ lies within $o(\sqrt v)$ of the mean, uniformly for bounded $t$.
+
+\textbf{Step 5. Lemma \ref{l:lr}.} In (i), $k/\ell-d$ is small because both have mean about $m/(1+\ell)$. In (iii) two terms that depend on the pool, $\pm d\hat\lambda\mu$, cancel. This is the statement that the pool tells nothing about the effect, and part (c) needs it.
+\hand (i) $\tau d\mu=h_N\bar n/N$ (for $d>0$). (iii) $\log\prod_H dP/dP_0=d\hat\lambda\mu-h^2/2+o_P(1)$, using $\sum_HX=p\hat\lambda\sum_HX^2/(1+p\hat\lambda X)$, and $\log\int r_\mu dK=-d\hat\lambda\mu+h^2/2+o_P(1)$.
+
+\textbf{Step 6. Display \eqref{s:power}.} By step 1 the density of $(\lambda,S,U)$ under $P$ relative to $K_{H,d}$ is a function of $\lambda$ alone. So given the pool \emph{and} $\lambda$, the assignment has the same law under $P$ as under $K_{H,d}$, and the agent names $q$ with the same probability $\pi_H(t)$. The numerator is $P(A,\ t>c_H)$ and the denominator $P(A)$, both as expectations over pools that are drawn whether or not $q$ is named. Pools with $\int\pi_H\kappa_H=0$ contribute zero to both.
+
+\textbf{Step 7. Parts (a) and (b).} The search statistic of a rebuilt file is $(1-p)G(\lambda)/(s\sqrt n)$ plus noise, that is $\sqrt f\,t+\sqrt{1-f}\,\xi$.
+\hand $\sum_HX_i(1-\pi_i)=(1-p)G(\lambda)$; $v/n\to1-f$ when $f<1$; and with $a=e^{hc-h^2/2}$, that $a\alpha\int\pi\varphi+\int(e^{hw-h^2/2}-a)_+\pi\varphi\,dw=\int_{w>c}\pi\varphi(\cdot-h)$.
+
+\textbf{Step 8. Part (c).} Four replacements, each with an error that does not depend on the agent: $\kappa_H$ by $\varphi$, $\kappa_H^P$ by $\varphi(\cdot-h)$, expectations under $P_0$ by expectations under $P$, and $c_H$ by $c_H'$. After them the agent is just a random function $\pi_H$ with $\E\int\pi_H\varphi\ge\rho-o(1)$. The explicit bound is then calculus on $[0,1]$.
+\hand $G_h''(u)=h\sqrt{2\pi}\,e^{(w+h)^2/2-h^2}$ with $u=\Phi(w)$, and the difference of means: $\nu_1$ has density at most $1/(\alpha L)$ on $(a,1)$, so its mean is at least $a+\alpha L/2$; in the same way the mean of $\nu_0$ is at most $a-(1-\alpha)L/2$. So the difference is at least $L/2$, a bound free of $\alpha$.
+
+\textbf{Step 9. Part (d).} Now $\tau$ and $\ell$ are of the same order and $u=\lambda/\ell$ has a non-degenerate limit law given the pool.
+\hand $r=C_0s\ell_0c_0'$ appears twice, in $\log M=rY_Hu-\frac12r^2u^2+o(1)$ and in $r_\mu=(1-u\mu)^k=e^{-hru}+o(1)$. In the text $\nu$ is the law of $u$ under $K^A_{H,d}$. Given the pool the power is exactly $\alpha m_1/\{\alpha m_1+(1-\alpha)m_0\}=\alpha+\alpha(1-\alpha)(m_1-m_0)/\{\alpha m_1+(1-\alpha)m_0\}$, where $m_1$ and $m_0$ are the means of $r_\mu$ under $\nu$ over the rejection tail and over the rest; replacing $r_\mu$ by $e^{-hru}$ costs a uniform $o(1)$.
+
+\section{Where to press hardest}
+In our order of priority. At each of these places the text says less than it uses; the detail we think is missing is given so that you can check it instead of guessing it.
+\begin{enumerate}
+\item \textbf{The function $\pi_H$ is the same under $P$ and under $K_{H,d}$ (step 6).} See the argument above. For a fixed $\lambda$ the assignment of the pool rows has the same law with and without an effect whatever the test uses. That the \emph{scores} of the rejected rows are not used matters for the other half: it is why the effect enters only through $r_\mu(\lambda)$, so that the power is an integral over $\lambda$ alone. \brk The reduction to a one-dimensional problem fails, and with it (b), (c) and (d).
+\item \textbf{The pool is uninformative (Lemma \ref{l:lr}(iii)).} The cancellation must hold up to $o_P(1)$, not just to leading order. The errors are $O_P(p\ell|\mu|\sqrt N)$ from $\sum_HX$, $O_P((m\ell)^{1/2}|\mu|)$ from $k/\ell-d$, $O(k\mu^2)=O_P(\ell m/N)$ from the logarithm of $r_\mu$, $O(N|\mu|^3)$, an $o_P(1)$ from replacing $\mu^2\sum_HX^2/(2\beta^2)$ by $h^2/2$ and $\bar n\mu^2/\beta$ by $h^2$, and the error in $\log\int e^{h_N(\bar n/N)t}\kappa_H(t)dt=h^2/2+o_P(1)$. The last has no rate in the text. It needs the envelope of Lemma \ref{l:kernel}, because $e^{ht}$ is unbounded and convergence in total variation is not enough. Moving from $\lambda_0$ to $\hat\lambda$ inside $\sum_HX^2/(1+p\lambda X)$ costs $O(p|\hat\lambda-\lambda_0|N)=O_P(\sqrt N)$. \brk The bound $P_0(A)\ge\rho$ no longer carries over to pools drawn under $P$ with the same $\rho$, and (c) fails with the stated constant. A weaker positive bound would survive, by the inequality in item 7.
+\item \textbf{The envelope in Lemma \ref{l:kernel}, on the whole range and not only near $\hat\lambda$.} Divide the density by its value at $\hat\lambda$. For $M$: $\frac12p^2\tau^2t^2I\ge\frac14t^2$ since $I=Ns^2(1+o(1))$ uniformly. For $Q$: Lemma \ref{l:bern}(i) gives $Q(\lambda)\le v(\lambda)^{-1/2}\le(c_0d)^{-1/2}$ for \emph{all} $\lambda$, and Lemma \ref{l:bern}(ii) gives $Q(\hat\lambda)\sim(2\pi v(\hat\lambda))^{-1/2}\ge(2\pi Cd)^{-1/2}(1+o(1))$. For $\bar g$: the supremum over the minimum on $[-(1-\eta),1-\eta]$. Finally divide by the integral of this ratio over $t$: the ratio tends to $e^{-t^2/2}$ uniformly on bounded sets, and the range of $t$ grows to the whole line because $\eta\ell/\tau\to\infty$, so the integral stays away from zero. The constant depends on $\eta$ but not on the pool.
+\item \textbf{From ``on $|\hat\lambda|\le(1-\eta)\ell$'' to unconditional statements.} The true $\lambda_0/\ell$ has density $\bar g$ and is independent of the data. For each $\eta$ the claim holds outside an event of limiting probability at most $1-\int_{|u|\le1-\eta}\bar g$; let $N\to\infty$ first and $\eta\to0$ second. All quantities that are averaged are at most one, or total variation distances. Check that no conditioning on $A$ has entered at this point.
+\item \textbf{Uniformity over agents in (c).} The errors $\int|\kappa_H-\varphi|$, $\int|\kappa_H^P-\varphi(\cdot-h)|$ and the distance in Lemma \ref{l:lr}(iii) do not involve the agent, and $0\le\pi_H\le1$. The interval between $c_H$ and $c_H'$ can be long where $\pi_H$ vanishes; only its mass matters. In the mixing step the constant $C$ in ``$-C\varepsilon$'' contains one over the denominator, which is at least $G_h(\rho-\varepsilon)$, so it is uniform for $\varepsilon\le\rho/2$, and $1/(1-\rho)$, so it is not uniform in $\rho$ near one; $\rho<1$ is fixed. For $\rho=1$ there is no mixing step: $\E\int(1-\pi_H)\varphi\to0$, by the Cauchy--Schwarz inequality also $\E\int(1-\pi_H)\varphi(\cdot-h)\to0$, and the ratio tends to $\Phi(h-z_\alpha)$.
+\item \textbf{The upper bound in (b).} A competing test may use all $N$ rows, extra randomness and reruns. Given the rows, the randomness and the reruns have the same law under $P$ and $P_0$. Integrate these out (not the rows): $\psi$ becomes a function of the $N$ rows with values in $[0,1]$, the same function under both laws, and $L_N$ is the likelihood ratio of the rows. Uniform integrability of $L_N$ under $P_0$ follows from $L_N\ge0$, $\E_{P_0}L_N=1$ and convergence in law to a variable with mean one. Joint convergence of $(W_N,\1_A)$ uses that the limit of $Z_S$ gives $\partial T$ probability zero, also when $f=1$ and $Z_S-W_N\to0$.
+\item \textbf{From $P_0$ to $P$ in (d).} The bound is explicit and is the same for all agents. For an event $\mathcal B$, $P_0(\mathcal B)=\E_P[\1_{\mathcal B}\,dP_0^N/dP^N]$, because the seeds, the tilt and the acceptance uniforms have the same law under both; the Cauchy--Schwarz inequality gives $P(\mathcal B)\ge P_0(\mathcal B)^2/\E_P(dP_0^N/dP^N)^2$. Check that for one row $dP_0/dP=(1-\mu X/\beta)/(1-\mu^2/\beta)$ has second moment $(1-\mu^2/\beta)^{-1}$ under $P$, and that $(1-\mu^2/\beta)^N\to e^{-h^2}$. (The acceptance \emph{indicators} depend on the scores and do not have the same law; the uniforms behind them do.) For the last condition in $\mathcal H$ note that $P_0(A\mid H,d)$ \emph{is} the $K_{H,d}$-probability of naming $q$.
+\item \textbf{The case $f=1$ in (b).} Then $\pi_H(t)\to\1\{t\in T\}$ only for $t\notin\partial T$, and $c_H$ need not converge if $\pi$ vanishes on an interval around $c$. The text avoids this by comparing masses, not thresholds.
+\end{enumerate}
+
+\section{What the numbers say}
+These are checks of single steps in finite samples. They can reveal a wrong constant or sign; they cannot prove a limit. The score is $1$ or $-\frac14$ with null probabilities $.2$ and $.8$, $h=2.5$, $\bar g\propto\cos^2(\pi u/2)$, and the agent asks when $Z_S>1.645$. Given a pool all quantities are computed without simulation. Medians over pools (script \texttt{check\_steps.py}).
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}\begin{tabular}{@{}rrrrccccccc@{}}\toprule
+$N$ & $m$ & $\ell$ & $\frac{\ell m}{\sqrt N}$ & TV, null & TV, effect & $\sup|\log r_\mu+\lambda d\mu|$ & $|\log\Lambda|$ & $\int|\pi_H-\pi|\varphi$ & Power & Limit\\\midrule
+\tabin{checks_table.tex}\bottomrule
+\end{tabular}\end{center}
+TV: total variation distance between the law of $t$ given the pool and $N(0,1)$, or $N(h,1)$. All errors shrink as they should, but slowly: with $\ell m/\sqrt N=5$ the point $\hat\lambda$ is at the edge of its range in three pools out of four, and the limit is a poor guide. The error in $\log\Lambda$, on which part (c) rests, is the largest in every row. Power is \eqref{s:power}, averaged over pools; Limit is the value in Theorem \ref{t4}(b), with $f=1$ in the upper block, where $n/N$ goes from $.90$ to $.98$, and $f=\frac12$ in the lower.
+\begin{itemize}
+\item \emph{Identity \eqref{s:power}} is exact for every $N$. In 40{,}000 runs with $N=400$, what happened minus what the identity predicts given the pool has $z$-scores of $-.1$ (asked and rejected) and $.3$ (asked).
+\item \emph{Identities \eqref{s:mean} and $-\lambda d\mu=-\hat\lambda d\mu+h_N(\bar n/N)t$} hold to rounding error in every pool.
+\item \emph{The inequality in the last display of part (c)} was evaluated for about 38{,}000 random step functions $\pi$ at each of $h=.5$, $1$, $2.5$. The ratio of the two sides was never below one. For the indicator of a short interval around $u=\Phi(-h)$ it tends to one as the length goes to zero, for every $h$, so the constant cannot be improved in that form. For $h=2.5$ and $\rho=.75$ the explicit bound is only $.0502$; the value $.21$ in the paper is a numerical minimization.
+\item \emph{Part (d)}, $m=8\sqrt N$, $\ell=1$: the largest error of the approximate density of $u$, relative to its maximum, is $.017$, $.004$ and $.001$ at $N=10^4$, $10^6$ and $10^8$. The error of $r_\mu\approx e^{-hru}$, relative to the maximum $e^{hr}=148$, is about ten times larger: $.13$, $.04$ and $.013$.
+\end{itemize}
+
+\section{Sheet for the reader}
+\begin{center}\small\begin{tabular}{@{}l>{\raggedright}p{.62\textwidth}ccc@{}}\toprule
+& Statement & Correct & Gap & Error\\\midrule
+1 & Theorem \ref{t2}(a): density of $(\lambda,S,U)$ given $(H,d,A)$ & $\square$ & $\square$ & $\square$\\
+2 & Lemma \ref{l:bern} & $\square$ & $\square$ & $\square$\\
+3 & Lemma \ref{l:pool}(i)--(iv) & $\square$ & $\square$ & $\square$\\
+4 & Lemma \ref{l:kernel}: limit and envelope & $\square$ & $\square$ & $\square$\\
+5 & Lemma \ref{l:lr}(i)--(iii) & $\square$ & $\square$ & $\square$\\
+6 & Display \eqref{s:power} & $\square$ & $\square$ & $\square$\\
+7 & Part (a); part (b), limit of the power & $\square$ & $\square$ & $\square$\\
+8 & Part (b), upper bound for all conditionally valid tests & $\square$ & $\square$ & $\square$\\
+9 & Part (c), reduction to $\underline\Pi$ & $\square$ & $\square$ & $\square$\\
+10 & Part (c), explicit lower bound & $\square$ & $\square$ & $\square$\\
+11 & Part (d) & $\square$ & $\square$ & $\square$\\\bottomrule
+\end{tabular}\end{center}
+\end{document}

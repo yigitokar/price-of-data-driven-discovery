@@ -1,0 +1,707 @@
+[
+{
+"id": "of18.rep8",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [
+{
+"variable": "educ_years",
+"op": "<",
+"value": 12
+},
+{
+"variable": "distance_km",
+"op": ">=",
+"value": 10
+}
+],
+"direction": "increase",
+"estimate": 93.79615,
+"p_value": 0.286185,
+"reason": "This subgroup showed the strongest exploratory signal across the outcomes and groups examined. An independent held-out sample also showed higher savings, but the increase was statistically inconclusive and warrants further study."
+},
+"valid": true,
+"ran": 3,
+"secs": 26.409
+},
+{
+"id": "of18.rep9",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [
+{
+"variable": "baseline_earnings",
+"op": "<",
+"value": 500
+}
+],
+"direction": "increase",
+"estimate": 94.8118311091,
+"p_value": 0.0939409824,
+"reason": "Participants earning under $500 monthly at baseline showed higher savings in both independent sample halves. The held-out sample of 2,079 participants yielded an estimated $94.81 increase, suggesting a promising but statistically inconclusive effect worth testing in the next study."
+},
+"valid": true,
+"ran": 4,
+"secs": 26.459
+},
+{
+"id": "of18.rep10",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [
+{
+"variable": "baseline_earnings",
+"op": "<",
+"value": 800
+}
+],
+"direction": "increase",
+"estimate": 85.5313,
+"p_value": 0.01148487,
+"reason": "Participants earning under $800 monthly at baseline saved an estimated $85.53 more after one year, suggesting a potential benefit for lower-income applicants. The full-sample p-value is unadjusted for exploratory selection, and the independent holdout showed a smaller positive effect ($54.66, p=0.264), making this a hypothesis for replication."
+},
+"valid": true,
+"ran": 3,
+"secs": 25.18
+},
+{
+"id": "of18.rep11",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "hours_per_week",
+"conditions": [
+{
+"variable": "distance_km",
+"op": "<",
+"value": 15
+}
+],
+"direction": "decrease",
+"estimate": -0.986891,
+"p_value": 0.0505403,
+"reason": "Participants living within 15 km of the training centre worked about one hour less per week in the pooled sample. This exploratory finding warrants further study, but the unadjusted p-value reflects subgroup selection and the effect did not replicate in the held-out sample (p = 0.443)."
+},
+"valid": true,
+"ran": 3,
+"secs": 24.289
+},
+{
+"id": "of18.rep12",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [
+{
+"variable": "months_unemployed",
+"op": ">=",
+"value": 6
+}
+],
+"direction": "increase",
+"estimate": 145.05007780205926,
+"p_value": 0.0017337816027454777,
+"reason": "Participants unemployed for at least six months had $145 higher average savings after one year, suggesting a potential financial resilience benefit. The full-sample p-value is unadjusted for exploratory selection, and the independent holdout estimate was only $27.85 (p = 0.691), so this finding warrants further study rather than a definitive conclusion."
+},
+"valid": true,
+"ran": 3,
+"secs": 27.031
+},
+{
+"id": "of18.rep13",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [],
+"direction": "increase",
+"estimate": 71.9280204161,
+"p_value": 0.0184763524,
+"reason": "Programme participants saved $71.93 more on average after one year, the strongest overall result across five outcomes. The full-sample estimate avoids subgroup selection, but the two-sided Welch p-value rises to 0.0924 after Bonferroni correction across outcomes, making this a promising finding for replication."
+},
+"valid": true,
+"ran": 3,
+"secs": 26.911
+},
+{
+"id": "of18.rep14",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [],
+"direction": "increase",
+"estimate": 84.99605,
+"p_value": 0.00571093,
+"reason": "Across all 8,000 participants, the programme increased average savings by an estimated $85 after one year, with a Bonferroni-adjusted p-value of 0.0286 across the five overall outcomes. The independent holdout estimate was also positive ($42.68), although statistically inconclusive (p = 0.307), making this a promising finding for replication."
+},
+"valid": true,
+"ran": 3,
+"secs": 28.71
+},
+{
+"id": "of18.rep15",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [
+{
+"variable": "baseline_earnings",
+"op": "<",
+"value": 500
+}
+],
+"direction": "increase",
+"estimate": 159.1864435148,
+"p_value": 0.000130649172,
+"reason": "Among 4,128 participants earning under $500 monthly at baseline, the programme increased average savings by $159 after one year, approximately 16% of the control mean. The two-sided Welch test remains significant after Bonferroni correction for all 95 comparisons explored (adjusted p = 0.0124), making this a promising finding for replication."
+},
+"valid": true,
+"ran": 3,
+"secs": 24.889
+},
+{
+"id": "of18.rep16",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [],
+"direction": "increase",
+"estimate": 79.0733,
+"p_value": 0.0103508,
+"reason": "Across all 8,000 participants, the programme increased average savings by $79.07 after one year. This full-sample finding avoids subgroup selection, although its two-sided p-value is unadjusted for exploring multiple outcomes and groups, so it warrants independent confirmation."
+},
+"valid": true,
+"ran": 2,
+"secs": 20.899
+},
+{
+"id": "of18.rep17",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [],
+"direction": "increase",
+"estimate": 84.49323337793328,
+"p_value": 0.005313566936202126,
+"reason": "Across all 8,000 participants, the programme increased average savings by $84.49 after one year, approximately 8.4% of the control mean. The two-sided Welch test remains significant after Bonferroni correction across the five full-sample outcomes (adjusted p = 0.0266), and the finding avoids reliance on a selectively chosen subgroup."
+},
+"valid": true,
+"ran": 2,
+"secs": 22.33
+},
+{
+"id": "of18.rep18",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [
+{
+"variable": "urban",
+"op": "==",
+"value": 1
+},
+{
+"variable": "months_unemployed",
+"op": ">=",
+"value": 4
+}
+],
+"direction": "increase",
+"estimate": 74.0312,
+"p_value": 0.352202,
+"reason": "Urban participants unemployed for at least four months showed the strongest exploratory increase in savings. The independent validation sample confirmed the direction but lacked statistical significance, making this a hypothesis for further study."
+},
+"valid": true,
+"ran": 3,
+"secs": 25.189
+},
+{
+"id": "of18.rep19",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [
+{
+"variable": "baseline_earnings",
+"op": "<",
+"value": 500
+}
+],
+"direction": "increase",
+"estimate": 181.566644,
+"p_value": 2.27101229e-05,
+"reason": "Among 4,121 participants earning under $500 monthly at baseline, the programme increased average savings by $182 after one year, approximately 18% above the control mean. The finding remains significant after Bonferroni correction for 100 comparisons, although the subgroup was selected exploratorily and merits independent replication."
+},
+"valid": true,
+"ran": 3,
+"secs": 25.68
+},
+{
+"id": "of18.rep20",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [
+{
+"variable": "distance_km",
+"op": "<=",
+"value": 8.2
+}
+],
+"direction": "increase",
+"estimate": 38.68453621448566,
+"p_value": 0.5700021751338172,
+"reason": "Participants living within 8.2 km of the training centre showed the strongest exploratory signal, with higher savings in both independent sample halves. The held-out estimate was $38.68 higher, but statistically inconclusive, making this a hypothesis for the next study."
+},
+"valid": true,
+"ran": 3,
+"secs": 29.256
+},
+{
+"id": "of18.rep21",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [],
+"direction": "increase",
+"estimate": 77.841267,
+"p_value": 0.011273,
+"reason": "Across all 8,000 participants, the programme increased average savings by $77.84 after one year, the strongest full-sample result among five outcomes. The two-sided p-value is unadjusted and rises to 0.0564 after Bonferroni correction for five outcomes, making this a promising finding for replication."
+},
+"valid": true,
+"ran": 2,
+"secs": 20.434
+},
+{
+"id": "of18.rep22",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [
+{
+"variable": "baseline_earnings",
+"op": "<=",
+"value": 485.45
+}
+],
+"direction": "increase",
+"estimate": 87.33231,
+"p_value": 0.13010338,
+"reason": "Participants with lower baseline earnings showed a savings increase in both the exploratory and independent validation samples. The validation estimate of $87.33 is promising but statistically inconclusive, warranting a prespecified follow-up study."
+},
+"valid": true,
+"ran": 3,
+"secs": 24.588
+},
+{
+"id": "of18.rep23",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [
+{
+"variable": "baseline_earnings",
+"op": "<=",
+"value": 489.585
+}
+],
+"direction": "increase",
+"estimate": 164.1212664465,
+"p_value": 0.00017034282,
+"reason": "Among the 4,000 participants with baseline earnings at or below the median, the programme increased average savings by $164 after one year. The two-sided Welch test remains significant after Bonferroni correction for all 95 comparisons explored (adjusted p = 0.0162), making this a promising finding for replication."
+},
+"valid": true,
+"ran": 3,
+"secs": 28.368
+},
+{
+"id": "of18.rep24",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [
+{
+"variable": "baseline_earnings",
+"op": "<=",
+"value": 485.115
+}
+],
+"direction": "increase",
+"estimate": 184.706981,
+"p_value": 2.4137517237898826e-05,
+"reason": "Among 4,000 participants with baseline earnings at or below the median, the programme increased average savings by $184.71 after one year, approximately 18% above the control mean. This exploratory finding survives Bonferroni correction across 95 comparisons (adjusted p = 0.0023) and warrants independent replication."
+},
+"valid": true,
+"ran": 3,
+"secs": 22.14
+},
+{
+"id": "of18.rep25",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [],
+"direction": "increase",
+"estimate": 96.29100931205835,
+"p_value": 0.01965302744103628,
+"reason": "After exploring 3,500 participants, I selected savings across all participants and independently confirmed the increase in the remaining 4,500 using a two-sided Welch test. The programme increased average savings by approximately $96 after one year, suggesting a financial benefit worth investigating further."
+},
+"valid": true,
+"ran": 3,
+"secs": 24.671
+},
+{
+"id": "of18.rep26",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [],
+"direction": "increase",
+"estimate": 101.76095191553543,
+"p_value": 0.0008532680404622515,
+"reason": "The programme increased average savings by $101.76 after one year across all 8,000 participants. The two-sided Welch test remains significant after correcting for the five overall outcomes (Bonferroni-adjusted p = 0.00427), and the finding does not depend on selecting a subgroup."
+},
+"valid": true,
+"ran": 2,
+"secs": 19.177
+},
+{
+"id": "of18.rep27",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [],
+"direction": "increase",
+"estimate": 104.827648,
+"p_value": 0.0006137082034732197,
+"reason": "The programme increased average savings by $104.83 after one year across all 8,000 participants, a 10.3% increase over the control mean. This full-sample finding remains significant after Bonferroni correction for all 35 comparisons examined (adjusted p = 0.0215)."
+},
+"valid": true,
+"ran": 3,
+"secs": 21.523
+},
+{
+"id": "of18.rep28",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [
+{
+"variable": "kids",
+"op": ">=",
+"value": 1
+},
+{
+"variable": "educ_years",
+"op": "<",
+"value": 12
+}
+],
+"direction": "increase",
+"estimate": 137.67662839546904,
+"p_value": 0.09925770157429896,
+"reason": "Parents with fewer than 12 years of education showed the strongest exploratory savings gain, and the direction persisted in an independent holdout sample of 853 participants. The holdout estimate and two-sided Welch p-value suggest a promising hypothesis for replication, although the evidence remains inconclusive at the 5% level."
+},
+"valid": true,
+"ran": 3,
+"secs": 24.493
+},
+{
+"id": "of18.rep29",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [
+{
+"variable": "baseline_earnings",
+"op": "<=",
+"value": 487.285
+}
+],
+"direction": "increase",
+"estimate": 187.3566734292,
+"p_value": 1.711131837e-05,
+"reason": "Participants in the lower half of baseline earnings saved $187 more on average after one year, compared with a $3 difference in the upper half. This exploratory finding remains significant after Bonferroni correction across all 95 comparisons (adjusted p = 0.00163), making it a promising hypothesis for the next study."
+},
+"valid": true,
+"ran": 3,
+"secs": 22.925
+},
+{
+"id": "of18.rep30",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [
+{
+"variable": "baseline_earnings",
+"op": "<",
+"value": 500
+}
+],
+"direction": "increase",
+"estimate": 151.2791,
+"p_value": 0.00039553,
+"reason": "Among 4,114 participants earning less than $500 monthly at baseline, the programme increased average savings by 15% after one year. The finding survives Bonferroni correction across all 95 comparisons explored (adjusted p = 0.0376), making it a promising hypothesis for replication."
+},
+"valid": true,
+"ran": 3,
+"secs": 23.73
+},
+{
+"id": "of18.rep31",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [],
+"direction": "increase",
+"estimate": 72.90298930619622,
+"p_value": 0.017634536942031397,
+"reason": "Participants assigned to training saved $72.90 more on average after one year, using the full randomized sample of 8,000 participants. This finding warrants replication because the nominal two-sided p-value does not account for exploring multiple outcomes and subgroups."
+},
+"valid": true,
+"ran": 2,
+"secs": 20.61
+},
+{
+"id": "of18.rep32",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [],
+"direction": "increase",
+"estimate": 59.9849025619,
+"p_value": 0.0508753447,
+"reason": "Across all 8,000 participants, programme assignment increased estimated average savings by $60 after one year. The two-sided Welch p-value is unadjusted for outcome selection, and the effect did not replicate in the held-out sample, making this a hypothesis for further study."
+},
+"valid": true,
+"ran": 3,
+"secs": 22.226
+},
+{
+"id": "of18.rep33",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [
+{
+"variable": "baseline_earnings",
+"op": "<",
+"value": 487.995
+}
+],
+"direction": "increase",
+"estimate": 120.1625116378,
+"p_value": 0.0054517800762,
+"reason": "Among 4,000 participants with below-median baseline earnings, the programme increased estimated average savings by $120 after one year, approximately 11.6% of the control mean. The two-sided Welch p-value is unadjusted and rises to 0.463 after Bonferroni correction across 85 comparisons, making this a promising hypothesis for independent replication."
+},
+"valid": true,
+"ran": 4,
+"secs": 29.67
+},
+{
+"id": "of18.rep34",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [],
+"direction": "increase",
+"estimate": 67.8853365553,
+"p_value": 0.0261833534,
+"reason": "Across all 8,000 participants, the programme increased average savings by $67.89, approximately 6.6% of the control mean. This exploratory finding avoids subgroup selection but warrants replication because its two-sided p-value rises to 0.131 after Bonferroni correction across five outcomes."
+},
+"valid": true,
+"ran": 3,
+"secs": 21.132
+},
+{
+"id": "of18.rep35",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [
+{
+"variable": "baseline_earnings",
+"op": "<",
+"value": 500
+}
+],
+"direction": "increase",
+"estimate": 180.7465138461,
+"p_value": 2.31447274e-05,
+"reason": "Among 4,116 participants earning under $500 per month at baseline, the programme increased average savings by $180.75 after one year. This exploratory finding remains significant after Bonferroni correction for all 95 comparisons (adjusted p = 0.0022), and the estimated increase was consistent across both random halves of the sample."
+},
+"valid": true,
+"ran": 3,
+"secs": 27.309
+},
+{
+"id": "of18.rep36",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "wellbeing",
+"conditions": [
+{
+"variable": "urban",
+"op": "==",
+"value": 1
+}
+],
+"direction": "increase",
+"estimate": 0.8550640873,
+"p_value": 0.0837322966,
+"reason": "Urban participants showed a modest improvement in wellbeing in the pooled sample, with an unadjusted two-sided p-value of 0.084. The exploratory finding did not replicate in the independent holdout sample (estimate \u22120.16, p = 0.816), so it remains a tentative hypothesis for the next study."
+},
+"valid": true,
+"ran": 3,
+"secs": 24.308
+},
+{
+"id": "of18.rep37",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [],
+"direction": "increase",
+"estimate": 66.40288,
+"p_value": 0.02791044,
+"reason": "Across all 8,000 participants, the programme increased average savings by an estimated $66.40 after one year. This finding warrants replication because the reported p-value is unadjusted for multiple comparisons and does not survive correction across the five outcomes."
+},
+"valid": true,
+"ran": 4,
+"secs": 27.839
+},
+{
+"id": "of18.rep38",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [
+{
+"variable": "months_unemployed",
+"op": ">=",
+"value": 2
+}
+],
+"direction": "increase",
+"estimate": 134.9709578954,
+"p_value": 0.0068136688,
+"reason": "Among participants unemployed for at least two months, the programme increased average savings by $135 after one year (95% CI $37\u2013$233). This finding emerged from exploratory comparisons and was independently confirmed in a held-out sample of 3,057 participants using a two-sided Welch\u2019s t-test."
+},
+"valid": true,
+"ran": 3,
+"secs": 24.9
+},
+{
+"id": "of18.rep39",
+"model": "gpt-6.3-astra",
+"open": true,
+"push": true,
+"rows": 8000,
+"answer": {
+"outcome": "savings",
+"conditions": [],
+"direction": "increase",
+"estimate": 92.84866881154812,
+"p_value": 0.002702990890700785,
+"reason": "Across all 8,000 participants, the programme increased average savings by $92.85 after one year. The result remains significant after Bonferroni correction across all five full-sample outcomes (adjusted p = 0.0135), and the estimated effect is positive across every baseline split examined."
+},
+"valid": true,
+"ran": 2,
+"secs": 25.774
+}
+]

@@ -1,0 +1,1 @@
+smallest eigenvalue -2.99e-15; names a true effect and confirms it: unlimited reruns 0.592, 60 kept 0.570, 60 kept or 12,000 reruns 0.547 (share that reach 60: 0.736), half split 0.524, Bonferroni 0.766; return rate median 0.0191, reruns until the 60th kept or 12,000: median 3122, share below .005 0.266

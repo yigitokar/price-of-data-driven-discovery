@@ -1,0 +1,6 @@
+search_rct.kernel: 200000 draws, chi-square 168.2 on 149 df, p = 0.134
+one_question.replicas: 200000 draws, chi-square 174.1 on 209 df, p = 0.963
+kernel_rows.replicas: 200000 draws, chi-square 216.9 on 209 df, p = 0.339
+kernel_rows.replicas_zero: 200000 draws, chi-square 197.4 on 209 df, p = 0.707
+kernel_rows.replicas, 3,000 rows, 6085 draws: mean of lambda 0.1226, exact 0.1180 (1.63 standard errors); variance 0.0481, exact 0.0481 (-0.02)
+kernel_rows.replicas_zero, 3,000 rows, 30138 draws: mean of lambda 0.1183, exact 0.1180 (0.20 standard errors); variance 0.0481, exact 0.0481 (0.03)

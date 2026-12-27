@@ -1,0 +1,22 @@
+% Working-paper and arXiv version: paper, appendix and supplement in one file.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\input{preamble}\newcommand{\combined}{}\newcommand{\kGDW}{GDW}\newcommand{\kHa}{Ha}
+\title{\papertitle}\author{\byline}\date{December 2026}
+\begin{document}\maketitle
+\begin{abstract}\noindent
+\input{abstract}
+\end{abstract}
+\noindent\emph{Keywords:} selective inference, sample splitting, black-box algorithms, AI agents, data snooping, randomization tests.\quad\emph{JEL:} C12, C18, C55.
+\input{body}
+\input{statement}
+\appendix\lettered{A}\renewcommand{\thesection}{\Alph{section}}
+\input{appendix}
+\input{references}
+\clearpage
+\begin{center}\Large Supplement\end{center}
+\lettered{S}\renewcommand{\thesection}{S\arabic{section}}
+\noindent\input{suppintro}
+\input{supplement}
+\end{document}

@@ -1,0 +1,1 @@
+   n/N=0.94 N=1e+05 m=5623 l=0.500 | l m/sqrt N=8.9, l m/N=0.028 | TV0 0.54503 [0.63897] TVh 0.18144 [0.47576] LR 0.16104 [0.36280] Lam 1.52576 [3.87733] ask 0.01690 [0.32116] | t0 mean 2.12 sd 0.86 | power 0.400, simulated 0.405 (0.012), limit 0.472 | interior 0.62 | identity: z = 0.27 (numerator), -0.31 (denominator), 2000 pools

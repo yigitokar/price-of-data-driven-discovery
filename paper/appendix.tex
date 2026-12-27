@@ -1,0 +1,138 @@
+\section{Sums of independent indicators}\label{s:bern}
+\begin{lemma}\label{l:bern} Let $B_1,\dots,B_M$ be independent, $B_i\sim{\rm Bernoulli}(\pi_i)$, and $v=\sum\pi_i(1-\pi_i)$.
+
+(i) $\P(\sum B_i=d)\le v^{-1/2}$ for every $d$.
+
+(ii) Consider a sequence of such arrays and integers $d$ with $v\to\infty$ and $(\sum\pi_i-d)/\sqrt v\to0$, and reals $a_i$ with $|a_i|\le K$. Put $\bar a=v^{-1}\sum\pi_i(1-\pi_i)a_i$ and $V=v^{-1}\sum\pi_i(1-\pi_i)(a_i-\bar a)^2$. Then $\sqrt{2\pi v}\,\P(\sum B_i=d)\to1$, and for every real $\theta$
+\[ \E\Bigl[\exp\Bigl\{i\theta v^{-1/2}\sum a_i(B_i-\pi_i)\Bigr\}\Bigm|\sum B_i=d\Bigr]-e^{-\theta^2V/2}\to0 . \]
+In particular, given $\sum B_i=d$, $v^{-1/2}\sum a_i(B_i-\pi_i)$ is tight, and it tends in law to $N(0,V_\infty)$ if $V\to V_\infty$.
+\end{lemma}
+\begin{proof} Let $\psi_i(z)=\E e^{iz(B_i-\pi_i)}$. Since $|\psi_i(z)|^2=1-2\pi_i(1-\pi_i)(1-\cos z)$, $|\psi_i(z)|\le\exp\{-\pi_i(1-\pi_i)(1-\cos z)\}$. (i) By Fourier inversion and $1-\cos x\ge2x^2/\pi^2$ on $[-\pi,\pi]$, $\P(\sum B_i=d)\le(2\pi)^{-1}\int e^{-2vx^2/\pi^2}dx=(\pi/(8v))^{1/2}$. (ii) Substituting $x=y/\sqrt v$,
+\[ \E\Bigl[e^{i\theta v^{-1/2}\sum a_i(B_i-\pi_i)}\1\{{\textstyle\sum}B_i=d\}\Bigr]=\frac1{2\pi\sqrt v}\int_{|y|\le\pi\sqrt v}e^{iy(\sum\pi_i-d)/\sqrt v}\prod_i\psi_i\Bigl(\frac{y+\theta a_i}{\sqrt v}\Bigr)dy . \]
+For fixed $y$, $\log\psi_i(z)=-\frac12\pi_i(1-\pi_i)z^2+O(\pi_i(1-\pi_i)|z|^3)$ as $z\to0$, so the product is $\exp[-\frac12\{(y+\theta\bar a)^2+\theta^2V\}]+o(1)$. For large $v$ the arguments are at most $3\pi/2$ in absolute value, where $1-\cos z\ge4z^2/(9\pi^2)$; so the product is at most $\exp\{-4(y+\theta\bar a)^2/(9\pi^2)\}$, which is integrable. By dominated convergence (along subsequences on which $\bar a$ and $V$ converge) the integral is $\sqrt{2\pi}e^{-\theta^2V/2}+o(1)$. The case $\theta=0$ is the first claim, and division gives the second.
+\end{proof}
+
+\section{Proof of Theorem \ref{t3}(b), and finite numbers of reruns}\label{s:split}
+\begin{proof}[Proof of Theorem \ref{t3}(b)]
+It suffices to take an arbitrary sequence $P=P_m$ in the class and to pass to a subsequence along which $\beta=\E_PX^2\to s^2\ge s_0^2$ and $\sqrt m\mu/s\to a\ge0$. Let $\lambda_0$ be the true tilt. Rows are accepted with probability $c(1+\lambda_0\mu)\to1$, so $d/m\to1$ in probability. Given $(\lambda_0,d)$ the rows of $D$ are i.i.d.\ with density $(1+\lambda_0X)/(1+\lambda_0\mu)$ with respect to $P$. Put
+\[ G(\lambda)=\sum_D\frac X{1+\lambda X},\qquad I(\lambda)=-G'(\lambda)=\sum_D\frac{X^2}{(1+\lambda X)^2},\qquad \tau=\frac1{s\sqrt m}=o(\ell). \]
+Under the law of $D$, $X/(1+\lambda_0X)$ has mean $\mu/(1+\lambda_0\mu)$ and second moment $\beta+O(\ell)$, so $G(\lambda_0)/(s\sqrt m)\to N(a,1)$. Uniformly in $|\lambda|\le\ell$, $I(\lambda)=ms^2(1+o_P(1))$. Let $\hat\lambda$ maximize $\prod_D(1+\lambda X)$ over $[-\ell,\ell]$. Fix $\eta>0$. On $|\lambda_0|\le(1-\eta)\ell$, $G(\lambda_0\pm T\tau)=G(\lambda_0)\mp Ts\sqrt m(1+o_P(1))$ changes sign for large $T$, so with probability tending to one (first $m\to\infty$, then $T\to\infty$) $\hat\lambda$ is an interior zero of $G$ and
+\begin{equation}\label{s:t0} t_0:=(\hat\lambda-\lambda_0)/\tau=G(\lambda_0)/(s\sqrt m)+o_P(1)\to N(a,1). \end{equation}
+Under the law with density proportional to $g(\lambda)\prod_D(1+\lambda X)$, let $t=(\hat\lambda-\lambda)/\tau$. If $|\hat\lambda|\le(1-\eta/2)\ell$, a second-order expansion at $\hat\lambda$ gives $\log\prod_D(1+\lambda X)-\log\prod_D(1+\hat\lambda X)=-\frac12t^2(1+o_P(1))$ uniformly in $|\lambda|\le\ell$, while $\bar g(\lambda/\ell)/\bar g(\hat\lambda/\ell)$ is bounded and tends to one for bounded $t$ because $\tau=o(\ell)$. So the density of $t$ converges to $\varphi$, with an envelope $C_\eta e^{-t^2/4}$, hence in total variation. As $\phi^0$ rejects small values of $\lambda$, that is, large values of $t$, it is $\1\{t_0>z_\alpha+o_P(1)\}$ on these events, whose probability tends to $\int_{|u|\le1-\eta}\bar g$. Let $\eta\to0$: $\E_P\phi^0\to\Phi(a-z_\alpha)$. Also $\sum_RX/(\sum_RX^2)^{1/2}\to N(a,1)$, so $\E_P\phi^{\rm sp}\to\Phi(a-z_\alpha)$. This proves the uniform claim. For the last display combine it with part (a) and with $\E_P[\phi^{\rm sp}\mid A]=\E_P\phi^{\rm sp}$, which holds because $R$ is independent of $(S,U)$.
+\end{proof}
+\begin{proposition}[Finitely many reruns]\label{p:finite} Let $\mu\ge0$. For every $\kappa\ge0$, given that $\kappa$ proposals were kept, the test of Protocol \ref{prot} is at least as powerful as the same rank test in which the $\kappa$ values $\lambda_j^*$ are independent draws from the density proportional to $g(\lambda)\prod_D(1+\lambda X)$.
+\end{proposition}
+\begin{proof} Let $F$ be the distribution function of $\lambda$ under $K^A_{H,d}$ and $F^0$ that of the density in the statement. Given $(H,d,A)$, the true $(\lambda,S,U)$ and $\kappa$, the first test rejects with probability $b(F(\lambda))$ and the second with probability $b(F^0(\lambda))$, where $b(u)=\P\{(\mathrm{Bin}(\kappa,u)+V)/(\kappa+1)\le\alpha\}$ is nonincreasing and continuous in $u$. So $b(u)=b(1)+\int\1\{u<a\}\,\nu(da)$ for a finite measure $\nu$ on $(0,1)$. The event $F(\lambda)<a$ is rejection by the ideal test at level $a$, and $F^0(\lambda)<a$ rejection by $\phi^0$ at level $a$. By the proof of Theorem \ref{t3}(a), for every $a$ the first event is at least as likely as the second given $(H,d,A)$. This remains true given $(H,d,A,\kappa)$, because $\kappa$ is independent of the true $(\lambda,S,U)$ given $(H,d,A)$. Integrate over $\nu$ and then over the pools given $(A,\kappa)$.
+\end{proof}
+
+\section{Proof of Theorem \ref{t4}}\label{s:rate}
+\subsection{Notation and the pool}
+$P=P_N$ may change with $N$; $\beta=\E_PX^2\to s^2$, $\mu=h_Ns/\sqrt N$, $h_N\to h$. The null $P_0$ has $dP_0/dP=(1-\mu X/\beta)/(1-\mu^2/\beta)$, which is positive for large $N$, so that $\E_{P_0}X=0$ and $\E_{P_0}X^2\to s^2$: every statement proved for $P$ holds for $P_0$ with $h=0$. Let $\lambda_0$ be the true tilt, $\bar n=n+d$, $p=d/\bar n$ (this is $\pi_0$ in the paper), $k=m-d$,
+\[ \begin{gathered} G(\lambda)=\sum_H\frac X{1+p\lambda X},\qquad I(\lambda)=\sum_H\frac{X^2}{(1+p\lambda X)^2},\\ M(\lambda)=\prod_H(1+p\lambda X),\qquad \tau=\frac1{ps\sqrt N}, \end{gathered} \]
+so that $G'=-pI$ and $(\log M)'=pG$. Let $\hat\lambda$ maximize $M$ over $[-\ell,\ell]$. If $d=0$, put $\hat\lambda=0$ and $\tau=1$; the probability of this tends to zero, and identities that divide by $p$ are used only for $d>0$. Until part (d), \eqref{reg} holds. The lemmas below do not use the sign of $h_N$.
+
+A statement about random pools that holds in probability holds almost surely along a further subsequence of every subsequence, once the experiments for different $N$ are put on one probability space. Below we use this to treat pools as fixed sequences.
+
+\begin{lemma}\label{l:pool} Under $P$: (i) $k=O_P(\ell m)$, $\bar n/N\to1$, $p\to1-f$, $p\ell\to0$, $\tau/\ell\to0$ and $k/\ell=d+O_P((m/\ell)^{1/2})$.
+(ii) For measurable $y$ with $|y|\le1$, $\sum_Hy/(1+p\lambda_0X)=\bar n\E_Py+O_P(\sqrt N)$.
+(iii) $I(\lambda)=Ns^2(1+o_P(1))$ uniformly in $|\lambda|\le\ell$, and $\sum_HX=o_P(N)$.
+(iv) $G(\lambda_0)/(s\sqrt N)\to N(h,1)$ in law. For $\eta>0$, on the event $|\lambda_0|\le(1-\eta)\ell$, with probability tending to one $G(\hat\lambda)=0$ and $t_0:=(\hat\lambda-\lambda_0)/\tau=G(\lambda_0)/(s\sqrt N)+o_P(1)$.
+\end{lemma}
+\begin{proof} (i) A secret row is rejected with probability $1-c(1+\lambda_0\mu)=(\ell-\lambda_0\mu)/(1+\ell)\le2\ell$ (as $|\lambda_0|\le\ell$), which gives the first claim, and $\ell m/N\to0$ gives the second. Then $d/N=m/N+o_P(1)\to1-f$, and $p\ell\le\ell m/n\to0$. As $d\ge m/3$ with probability tending to one, $\ell/\tau=ps\ell\sqrt N\ge c_0\ell m/\sqrt N\to\infty$. Given $\lambda_0$, $k/\ell$ and $d$ have means $m(1-\lambda_0\mu/\ell)/(1+\ell)$ and $m(1+\lambda_0\mu)/(1+\ell)$, which differ by $m|\lambda_0\mu|/\ell\le m|\mu|=O(m/\sqrt N)=o((m/\ell)^{1/2})$, and standard deviations at most $(2m/\ell)^{1/2}$ and $(2m\ell)^{1/2}$.
+
+(ii) Given $(\lambda_0,d)$ the pool consists of $n=(1-p)\bar n$ rows from $P$ and $d=p\bar n$ rows with density $(1+\lambda_0X)/(1+\lambda_0\mu)$. The mean of the sum is therefore
+\[ \bar n\,\E_P\Bigl[y\,\frac{(1-p)+p(1+\lambda_0X)}{1+p\lambda_0X}\Bigr]+O(d\ell|\mu|)=\bar n\E_Py+O(d\ell|\mu|), \]
+its variance is $O(N)$, and $d\ell|\mu|=O(\ell m/\sqrt N)=o(\sqrt N)$ by \eqref{reg}.
+
+(iii) By (ii) with $y=X^2$, and because $(1+p\lambda X)^{-1}=1+O(p\ell)$, $I(\lambda)=\bar n\beta+O_P(\sqrt N)+O(p\ell N)$. The second claim is (ii) with $y=X$.
+
+(iv) By the computation in (ii), $G(\lambda_0)$ has mean $\bar n\mu+o(\sqrt N)=hs\sqrt N+o(\sqrt N)$. The rows from $S$ contribute variance $n\beta(1+o(1))$ and those from $D$ $d\{\beta+O(\ell)\}+O(d\ell p)$; as $d\ell=o(N)$ the total is $Ns^2(1+o(1))$. The summands are bounded, so the central limit theorem applies. By (iii), $G(\lambda_0\pm T\tau)=G(\lambda_0)\mp p\tau TNs^2(1+o_P(1))=G(\lambda_0)\mp Ts\sqrt N(1+o_P(1))$ and $T\tau=o(\ell)$, so for large $T$ the decreasing function $G$ has its zero within $T\tau$ of $\lambda_0$, inside $(-\ell,\ell)$. The same expansion gives $t_0$.
+\end{proof}
+
+\subsection{The kernel and the likelihood ratio}
+\begin{lemma}\label{l:kernel} Let $t=(\hat\lambda-\lambda)/\tau$ and let $\kappa_H$ be its density under $K_{H,d}$. Then $\int|\kappa_H-\varphi|\to0$ in probability. For $\eta>0$, on $|\hat\lambda|\le(1-\eta)\ell$ and with probability tending to one, $\kappa_H(t)\le C_\eta e^{-t^2/4}$.
+\end{lemma}
+\begin{proof} \emph{The marginal of $\lambda$.} Let $\pi_i=\pi_i(\lambda)=p(1+\lambda X_i)/(1+p\lambda X_i)$ for the rows $i$ of $H$, so that $1-\pi_i=(1-p)/(1+p\lambda X_i)$, and let $B_i$ be independent Bernoulli$(\pi_i)$. For $|D|=d$, $\P(\{i:B_i=1\}=D)=p^d(1-p)^n\prod_D(1+\lambda X)/M(\lambda)$. Hence
+\begin{equation}\label{s:sub} \sum_{|D|=d}\ \prod_D(1+\lambda X)=p^{-d}(1-p)^{-n}M(\lambda)\,Q(\lambda),\qquad Q(\lambda)=\P\Bigl(\sum B_i=d\Bigr), \end{equation}
+and under $K_{H,d}$, given $\lambda$, $D$ has the law of $\{i:B_i=1\}$ given $\sum B_i=d$, while $\lambda$ has density proportional to $g(\lambda)M(\lambda)Q(\lambda)$.
+
+\emph{The factor $Q$.} Let $v(\lambda)=\sum\pi_i(1-\pi_i)=p(1-p)\sum_H(1+\lambda X)/(1+p\lambda X)^2$. The sum is at least $(\bar n-|\sum_HX|)/4$ and at most $2\bar n(1-p\ell)^{-2}$, so $c_0d\le v(\lambda)\le Cd$ for all $|\lambda|\le\ell$ by Lemma \ref{l:pool}(iii) and $1-p\to f>0$; similarly $|v'(\lambda)|\le Cd$. By Lemma \ref{l:bern}(i), $Q(\lambda)\le Cd^{-1/2}$ for all $\lambda$. Moreover
+\begin{equation}\label{s:mean} \sum\pi_i-d=p\sum_H\Bigl\{\frac{1+\lambda X}{1+p\lambda X}-1\Bigr\}=p(1-p)\lambda G(\lambda). \end{equation}
+Suppose $G(\hat\lambda)=0$ and $|t|\le T$. Then
+\begin{equation}\label{s:G} G(\lambda)=\int_\lambda^{\hat\lambda}pI=ts\sqrt N(1+o(1)), \end{equation}
+so $|\sum\pi_i-d|/\sqrt v\le CTp\ell\sqrt N/\sqrt d\le CT\ell\sqrt p\to0$, because $\ell^2p\le\ell p\to0$. Lemma \ref{l:bern}(ii) gives $\sqrt{2\pi v(\lambda)}Q(\lambda)\to1$, uniformly in $|t|\le T$, and $v(\lambda)/v(\hat\lambda)\to1$ since $|\lambda-\hat\lambda|\le T\tau\to0$.
+
+\emph{The factors $M$ and $g$.} Since $(\log M)''=-p^2I$ and $(\log M)'(\hat\lambda)=0$, $\log M(\lambda)-\log M(\hat\lambda)=-\frac12p^2\tau^2t^2Ns^2(1+o(1))=-\frac12t^2(1+o(1))$, uniformly in $|\lambda|\le\ell$. On $|\hat\lambda|\le(1-\eta)\ell$, $\bar g(\lambda/\ell)/\bar g(\hat\lambda/\ell)$ is bounded, and tends to one uniformly in $|t|\le T$ since $\tau/\ell\to0$.
+
+So the density of $t$ is proportional to a function that converges to $e^{-t^2/2}$ for every $t$ and is at most $C_\eta e^{-t^2/4}$. Dominated convergence gives both claims on $|\hat\lambda|\le(1-\eta)\ell$, whose probability has a limit that tends to one as $\eta\to0$, by Lemma \ref{l:pool}(iv).
+\end{proof}
+
+\begin{lemma}\label{l:lr} (i) $\log r_\mu(\lambda)=-\lambda d\mu+o_P(1)$ uniformly in $|\lambda|\le\ell$, and $-\lambda d\mu=-\hat\lambda d\mu+h_N(\bar n/N)t$. (ii) Let $\kappa_H^P$ be the density of $t$ given $(H,d)$ under $P$. Then $\int|\kappa^P_H(t)-\varphi(t-h)|dt\to0$ in probability and $\log\int r_\mu\,dK_{H,d}=-\hat\lambda d\mu+h^2/2+o_P(1)$. (iii) The total variation distance between the laws of $(H,d)$ under $P$ and under $P_0$ tends to zero.
+\end{lemma}
+\begin{proof} (i) $\log r_\mu(\lambda)=k\log(1-\lambda\mu/\ell)=-(k/\ell)\lambda\mu+O(k\mu^2)$, and $k\mu^2=O_P(\ell m/N)\to0$. By Lemma \ref{l:pool}(i), $(k/\ell-d)\lambda\mu=O_P((m\ell)^{1/2}|\mu|)\to0$. Finally $\tau d\mu=\bar n\mu/(s\sqrt N)=h_N\bar n/N$.
+
+(ii) By Theorem \ref{t2}(a), applied to an agent that always names $q$, $\kappa_H^P$ is proportional to $r_\mu\kappa_H$. By (i) this is proportional to $\exp\{h_N(\bar n/N)t+o(1)\}\kappa_H(t)$. Use Lemma \ref{l:kernel}, its envelope, and $\int e^{ht}\varphi=e^{h^2/2}$.
+
+(iii) By the proof of Theorem \ref{t2}, the density of $(H,d)$ under $P$ relative to that under $P_0$ is
+\[ \Lambda=\prod_H\frac{dP}{dP_0}\cdot\int r_\mu\,dK_{H,d}, \]
+because the factors $(c\ell)^{m-d}$ and the number of assignments do not depend on the law. With $dP/dP_0=(1-\mu^2/\beta)/(1-\mu X/\beta)$,
+\[ \log\prod_H\frac{dP}{dP_0}=\frac\mu\beta\sum_HX+\frac{\mu^2}{2\beta^2}\sum_HX^2-\frac{\bar n\mu^2}\beta+O(N\mu^3)=\frac\mu\beta\sum_HX-\frac{h^2}2+o_P(1). \]
+If $G(\hat\lambda)=0$, then from $X=X/(1+p\hat\lambda X)+p\hat\lambda X^2/(1+p\hat\lambda X)$,
+\[ \sum_HX=p\hat\lambda\sum_H\frac{X^2}{1+p\hat\lambda X}=p\hat\lambda\{\bar n\beta+O_P(\sqrt N)\}, \]
+where the last step is Lemma \ref{l:pool}(ii) with $y=X^2$ together with $p|\hat\lambda-\lambda_0|N=O_P(p\tau N)=O_P(\sqrt N)$. So $(\mu/\beta)\sum_HX=d\hat\lambda\mu+O_P(p\ell\mu\sqrt N)=d\hat\lambda\mu+o_P(1)$. With (ii), $\log\Lambda\to0$ in $P$-probability. The total variation distance is $\E_P(1-1/\Lambda)_+\to0$.
+\end{proof}
+For an agent let $\pi_H(t)\in[0,1]$ be the probability under $K_{H,d}$ that it names $q$ given $\lambda=\hat\lambda-\tau t$. By Theorem \ref{t2}(a), $\phi$ rejects when $t>c_H$, where $\int_{t>c_H}\pi_H\kappa_H=\alpha\int\pi_H\kappa_H$, and
+\begin{equation}\label{s:power} \E_P[\phi\mid A]=\frac{\E_P\int_{t>c_H}\pi_H\kappa_H^P}{\E_P\int\pi_H\kappa_H^P}. \end{equation}
+
+\subsection{Parts (a) and (b)}
+(a) With $\pi_H\equiv1$, $c_H\to z_\alpha$ and \eqref{s:power} tends to $\Phi(h-z_\alpha)$. This is the limit power of the most powerful test of $P_0^N$ against $P^N$, whose log-likelihood ratio is $hW_N-h^2/2+o_P(1)$, $W_N=\sum X/(s\sqrt N)$.
+
+(b) \emph{Limit of $\pi_H$.} Under $K_{H,d}$ and given $\lambda$, $\sum_SX=\sum_HX_i(1-B_i)$ given $\sum B_i=d$, and $\sum_HX_i(1-\pi_i)=(1-p)G(\lambda)$. For fixed $t$, by \eqref{s:G},
+\[ Z_S=\sqrt{N/n}\,(1-p)\,t(1+o(1))-\frac{\sqrt v}{s\sqrt n}\cdot\frac{\sum X_i(B_i-\pi_i)}{\sqrt v} ,\qquad \sqrt{N/n}\,(1-p)\to\sqrt f . \]
+By \eqref{s:mean} and the bound after \eqref{s:G}, Lemma \ref{l:bern}(ii) applies with $a_i=X_i$. If $f=1$, $v/n\le Cd/n\to0$ and $Z_S\to t$ in probability. If $f<1$, \eqref{reg} forces $\ell\to0$; then $v=p(1-p)\bar n(1+o(1))$, $v/n\to1-f$, $\bar a\to0$ and $V\to s^2$ by Lemma \ref{l:pool}(iii), so $Z_S\to\sqrt ft+\sqrt{1-f}\,\xi$ in law. The limit law gives the boundary of $T$ probability zero: for every $t$ if $f<1$, and for almost every $t$ if $f=1$. So $\pi_H(t)\to\pi(t)$ for almost every $t$.
+
+\emph{Limit of the power.} By Lemmas \ref{l:kernel} and \ref{l:lr} and dominated convergence, $\int\pi_H\kappa_H\to\int\pi\varphi>0$, and the tail integrals of $\pi_H\kappa_H$ converge uniformly to those of $\pi\varphi$. Fix $c$ with $\int_{t>c}\pi\varphi=\alpha\int\pi\varphi$. Then the $\pi\varphi$-mass between $c$ and $c_H$ tends to zero, and so does its $\pi\varphi(\cdot-h)$-mass, by the Cauchy--Schwarz inequality. Hence \eqref{s:power} tends to $\int_{t>c}\pi\varphi(\cdot-h)/\int\pi\varphi(\cdot-h)$.
+
+\emph{Upper bound.} A conditionally valid $\psi$ satisfies $\E_{P_0}[\psi\1_A]\le\alpha P_0(A)$. Let $L_N=dP^N/dP_0^N=\exp\{hW_N-h^2/2+o_P(1)\}$. Under $P_0$, $(Z_S,W_N)$ tends to a normal pair with unit variances and correlation $\sqrt f$, so $W_N$ and $\1_A$ have the limit in which $W\sim N(0,1)$ and $A$ has probability $\pi(W)$ given $W$. For every $a\ge0$,
+\[ \E_P[\psi\1_A]\le a\alpha P_0(A)+\E_{P_0}[(L_N-a)_+\1_A]\to a\alpha\int\pi\varphi+\int(e^{hw-h^2/2}-a)_+\pi(w)\varphi(w)dw , \]
+since $L_N$ is uniformly integrable. With $a=e^{hc-h^2/2}$ the right side is $\int_{w>c}\pi\varphi(\cdot-h)$, and $P(A)\to\int\pi\varphi(\cdot-h)$.
+
+\subsection{Part (c)}
+Take agents with $P_0(A)\ge\rho$, one for each $N$, along which $\E_P[\phi\mid A]$ approaches the lower limit. Let $\delta_H=\int|\kappa_H-\varphi|$, which tends to zero in probability and is at most 2. By Lemma \ref{l:lr}(iii) expectations over $(H,d)$ under $P$ and $P_0$ of variables in $[0,1]$ differ by $o(1)$, uniformly. So $\E_P\int\pi_H\varphi=P_0(A)+o(1)\ge\rho-\eps_N$, $\eps_N\to0$, and the numerator and denominator of \eqref{s:power} change by $o(1)$ if $\kappa_H^P$ is replaced by $\varphi(\cdot-h)$.
+
+\emph{The threshold.} Let $c'_H$ be the threshold of $\chi_{\pi_H}$, $\int_{t>c'_H}\pi_H\varphi=\alpha\int\pi_H\varphi$. As $\int_{t>c_H}\pi_H\varphi=\alpha\int\pi_H\varphi+O(\delta_H)$, the interval $J$ between $c_H$ and $c'_H$ has $\int_J\pi_H\varphi\le2\delta_H$, and by the Cauchy--Schwarz inequality
+\[ \int_J\pi_H(t)\varphi(t-h)dt=\int_J\pi_H\varphi\,e^{ht-h^2/2}dt\le(2\delta_H)^{1/2}\Bigl(\int\varphi\,e^{2ht-h^2}dt\Bigr)^{1/2}=(2\delta_H)^{1/2}e^{h^2/2}. \]
+So $c_H$ may be replaced by $c_H'$ in the numerator, with error $o(1)$. The denominator is bounded below: put $G_h(u)=\Phi(\Phi^{-1}(u)-h)$, a convex increasing function; by the Neyman--Pearson lemma $\int\pi_H\varphi(\cdot-h)\ge G_h(\int\pi_H\varphi)$, and by Jensen's inequality its mean is at least $G_h(\rho-\eps_N)$.
+
+\emph{The constraint.} Hence the lower limit is at least $\liminf_N\underline\Pi(\alpha,\rho-\eps_N,h)$. Let $\rho<1$. If a random $\pi$ has $\E\int\pi\varphi\ge\rho-\eps$, replace it by $\pi\equiv1$ with probability $b=\eps/(1-\rho+\eps)$, independently. The new $\pi$ satisfies the constraint with $\rho$, and the ratio changes by $O(b)$. So $\underline\Pi(\alpha,\rho-\eps,h)\ge\underline\Pi(\alpha,\rho,h)-C\eps$. If $\rho=1$, $\E\int(1-\pi_H)\varphi\to0$ and the ratio tends to $\Phi(h-z_\alpha)=\underline\Pi(\alpha,1,h)$.
+
+\emph{The lower bound for $\underline\Pi$.} Put $u=\Phi(w)$ and $\tilde\pi(u)=\pi(\Phi^{-1}(u))$. Then $\int\pi\varphi(\cdot-h)=\int_0^1\tilde\pi\,G_h'$, with $G_h'(u)=e^{hw-h^2/2}$ and
+\[ G_h''(u)=he^{hw-h^2/2}/\varphi(w)=h\sqrt{2\pi}\,e^{(w+h)^2/2-h^2}\ge b_h:=h\sqrt{2\pi}\,e^{-h^2}. \]
+Let $L=\int_0^1\tilde\pi$. If $L=0$, both sides of the inequality below are zero. If $L>0$, let $\nu_1$, $\nu_0$ be the normalized restrictions of $\tilde\pi(u)du$ to the rejection region, a set $u>a$ of mass $\alpha L$, and to its complement. Since $\tilde\pi\le1$, the mean of $\nu_1$ is at least $a+\alpha L/2$ and that of $\nu_0$ at most $a-(1-\alpha)L/2$. So
+\[ \int\chi_\pi\pi\varphi(\cdot-h)-\alpha\int\pi\varphi(\cdot-h)=\alpha(1-\alpha)L\Bigl(\int G_h'd\nu_1-\int G_h'd\nu_0\Bigr)\ge\tfrac12\alpha(1-\alpha)b_hL^2 . \]
+Take expectations, use $\E L^2\ge(\E L)^2\ge\rho^2$ and divide by $\E\int\pi\varphi(\cdot-h)\le1$.
+
+\subsection{Computing the guaranteed power}\label{s:floor}
+Fix $\pi$ with $L=\int_0^1\tilde\pi>0$ and let $a$ be the threshold of $\chi_\pi$ in the variable $u$, so that $\tilde\pi$ has mass $\alpha L$ above $a$ and $(1-\alpha)L$ below. Since $\tilde\pi\le1$, the interval $I=(a-(1-\alpha)L,a+\alpha L)$ lies in $[0,1]$. Replace $\tilde\pi$ by the indicator of $I$. The mass and the threshold stay the same. As $G_h'$ is increasing and $\tilde\pi\le1$, the part of $\int\tilde\pi G_h'$ above $a$ does not increase and the part below $a$ does not decrease. The ratio that defines $\underline\Pi$ increases in the first part and decreases in the second, so the infimum is attained in the limit by random intervals. For these it is a linear-fractional program over laws of $(a,L)$ with the one constraint $\E L\ge\rho$, and laws with at most two atoms are enough. We solved it by linear programming with end points on grids of 200, 400 and 800 steps. For $\alpha=.05$ and $h=2.5$ this gives $.3305$, $.3305$, $.3305$ ($\rho=.9$), $.2147$, $.2146$, $.2145$ ($\rho=.75$), $.1102$, $.1094$, $.1094$ ($\rho=.5$) and $.0659$, $.0656$, $.0655$ ($\rho=.25$). A grid gives an upper approximation, so these are numerical values and not certified bounds. The bound in part (c) is certain but much smaller. For $\rho=.75$ the minimizing law on the finest grid puts mass $.94$ on the interval $u\in(0,.794)$ and $.06$ on $(.978,.996)$. This is a law over pools: for most pools the agent asks unless the evidence is strong, and for a few it asks only when it is.
+
+\subsection{Part (d)}
+Now $m/\sqrt N\to C_0\in(0,\infty)$ and $\ell\to\ell_0\in(0,1]$. So $f=1$, and with $c_0'=1/(1+\ell_0)$, $d/m\to c_0'$ and $k/m\to1-c_0'=\ell_0c_0'$ in probability, and $p=O_P(N^{-1/2})$. Put $u=\lambda/\ell$, $r=C_0s\ell_0c_0'$ and $Y_H=\sum_HX/(s\sqrt N)$, which is $O_P(1)$ under $P_0$. Uniformly in $|u|\le1$ and on $|Y_H|\le M$, $\log M(\lambda)=p\lambda\sum_HX-\frac12p^2\lambda^2\sum_HX^2+o(1)=rY_Hu-\frac12r^2u^2+o(1)$. In \eqref{s:mean} $\sum\pi_i-d=O(p\sqrt N)=O(1)$, while $v(\lambda)=d(1+o(1))\to\infty$; so $\sqrt{2\pi d}\,Q(\lambda)\to1$ by Lemma \ref{l:bern}. Hence under $K_{H,d}$ the density of $u$ is, uniformly, $(1+o(1))\bar g(u)\exp(rY_Hu-\frac12r^2u^2)$ divided by its integral. It is at most a constant $K_M$. Also $r_\mu(\lambda)=(1-u\mu)^k=e^{-hru}+o(1)$, since $k\mu\to\ell_0c_0'C_0hs=hr$. These approximations are uniform over pools with $|d/m-c_0'|+|k\mu-hr|+|\sum_HX^2/(Ns^2)-1|\le\delta_N$, and we can let $\delta_N\to0$ so slowly that this has probability tending to one.
+
+Let $\mathcal H$ be the set of these pools for which also $|Y_H|\le M$ and the $K_{H,d}$-probability of naming $q$ is at least $\rho/4$. For large $M$ and $N$ the conditions other than the last fail with $P_0$-probability at most $\rho/4$, and $P_0(A,\ \text{last condition fails})\le\rho/4$. So $P_0(\mathcal H\cap A)\ge\rho/2$ for every agent with $P_0(A)\ge\rho$. The seeds, the tilt and the uniform variables behind the acceptance steps have the same law under $P$ and $P_0$. So the Cauchy--Schwarz inequality gives, for every event $\mathcal B$, $P_0(\mathcal B)^2\le P(\mathcal B)\,\E_P(dP_0^N/dP^N)^2=P(\mathcal B)(1-\mu^2/\beta)^{-N}$, and hence $P(\mathcal H\cap A)\ge\frac14\rho^2(1-\mu^2/\beta)^N\ge\eps_1:=\frac15\rho^2e^{-h^2}$ for all large $N$ and all these agents.
+
+On $\mathcal H$ the density $\nu$ of $u$ under $K^A_{H,d}$, that is, given that $q$ is named, is at most $4K_M/\rho$. The test rejects on the lower tail of $\nu$ of mass $\alpha$. The mean of $u$ on this tail is smaller than that on the rest by at least $\rho/(8K_M)$, as in part (c). The ratio $e^{-hru}$ has derivative at most $-hre^{-hr}$. So the mean of the ratio over the tail exceeds that over the rest by at least $\Delta=hre^{-hr}\rho/(8K_M)$, and the conditional power given such a pool is at least $\alpha+\alpha(1-\alpha)\Delta e^{-hr}-o(1)$. On all other pools it is at least $\alpha$ by Theorem \ref{t2}(c). Therefore $\liminf\inf\E_P[\phi\mid A]\ge\alpha+\alpha(1-\alpha)\Delta e^{-hr}\eps_1>\alpha$.\qed
+
+\section{Proof of Proposition \ref{p2}}\label{s:list}
+Write $X=X_q$; $G$, $\hat\lambda$, $\tau$, $t$ and so on belong to this score. The pool consists of rows with all $K$ scores. Let $G_j(\lambda)=\sum_HX_j/(1+p\lambda X_q)$. Since $f=1$, $p\to0$.
+
+\emph{Search statistics in a rerun.} Under $K_{H,d}$, given $\lambda=\hat\lambda-\tau t$, $\sum_SX_j=(1-p)G_j(\lambda)-\sum X_{ji}(B_i-\pi_i)$ and the last sum is $O_P(\sqrt d)=o_P(\sqrt N)$ by Lemma \ref{l:bern}(ii) with $a_i=X_{ji}$. By Lemma \ref{l:pool}(ii) with $y=X_jX_q$, $\sum_HX_jX_q=N(\Sigma_{jq}s_js_q+o_P(1))$, so
+\[ G_j(\lambda)-G_j(\hat\lambda)=p\tau t\sum_H\frac{X_jX_q}{(1+p\lambda X_q)(1+p\hat\lambda X_q)}=t\sqrt N\,s_j\Sigma_{jq}+o_P(\sqrt N). \]
+Hence, with $Q_{H,j}=(1-p)G_j(\hat\lambda)/(s_j\sqrt n)$, a function of the pool, $Z_j=Q_{H,j}+\Sigma_{jq}t+o(1)$ in probability for every fixed $t$. If $G(\hat\lambda)=0$, which has probability tending to one, $Q_{H,q}=0$.
+
+\emph{Law of $Q_H$.} By the computation in Lemma \ref{l:pool}(ii) and (iv) and the multivariate central limit theorem, $(G_j(\lambda_0)/(s_j\sqrt N))_j\to Y\sim N(h,\Sigma)$ under $P$. With $t_0\to Y_q$ and the previous display at $\lambda=\lambda_0$, $Q_H\to Q:=Y-\Sigma_{\cdot q}Y_q$, which is independent of $Y_q$.
+
+\emph{Conclusion.} Pass to a subsequence and a probability space on which $Q_H\to Q$ almost surely and the errors above vanish almost surely. For $\xi\sim N(0,1)$ independent of $Q$, the law of $Q+\Sigma_{\cdot q}\xi$ is absolutely continuous with respect to that of $Y=Q+\Sigma_{\cdot q}Y_q$, so $\P(Q+\Sigma_{\cdot q}\xi\in\partial T_q)=0$. By Fubini's theorem, for almost every $Q$ and almost every $t$ the point $Q+\Sigma_{\cdot q}t$ is not on the boundary of $T_q$, and there $\pi_H(t)\to\pi_Q(t):=\1\{Q+\Sigma_{\cdot q}t\in T_q\}$. Lemmas \ref{l:kernel} and \ref{l:lr} hold as before, with $h_q$ for $h$. So $\int|\pi_H\kappa_H-\pi_Q\varphi|\to0$ and $\int|\pi_H\kappa_H^P-\pi_Q\varphi(\cdot-h_q)|\to0$ in probability. If $\int\pi_Q\varphi=0$, the numerator given the pool in \eqref{s:power} tends to zero. If it is positive, let $c(Q)$ be an upper $\alpha$ point of the density proportional to $\pi_Q\varphi$. As in part (b) of Theorem \ref{t4}, the numerator given the pool tends to $\int_{t>c(Q)}\pi_Q(t)\varphi(t-h_q)dt$. All these quantities are at most one, so \eqref{s:power} tends to
+\[ \frac{\E\int_{t>c(Q)}\pi_Q(t)\varphi(t-h_q)dt}{\P(Y\in T_q)} , \]
+which is the power in the statement, as $Y=Q+\Sigma_{\cdot q}Y_q$ and $Y_q\sim N(h_q,1)$ is independent of $Q$.
+
+\emph{The return probability.} Given the pool it is $\int\pi_H\kappa_H\to a(Q)$, when the pool is built for $q$ whether or not $q$ is named. The probability of $A$ given the pool is $\int\pi_H\kappa_H^P\to\int\pi_Q\varphi(\cdot-h_q)=\P(Y\in T_q\mid Q)$. Weighting by it turns the law of $Q$ into its law given $Y\in T_q$.\qed

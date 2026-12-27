@@ -1,0 +1,8 @@
+# rare loss N=10000 secret=3000 h=0 l=0.950 runs=10000 proposals=2500 theory_always=0.000
+# agent;asked;exact;completed;split;kept
+always;10000;541;571;535;2500.0
+hides big wins (t<1);8388;401;468;448;2173.4
+low variance & t>0;3909;213;236;212;1386.2
+t>0.5;3060;174;192;170;1143.6
+adversary (parity);782;36;51;43;485.9
+t>1.645;490;28;31;35;455.8

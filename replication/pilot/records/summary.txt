@@ -1,0 +1,50 @@
+== astra, free cutoffs: 24 experiments, first run valid 24, reported a finding 24, valid reruns 192 in 24 experiments, dropped 0, pooled returns 13, experiments without a return 16
+   same file  0.375 (0.101) n=24 
+   reordered  0.208 (0.085) n=24 
+   rerun      0.068 (0.028) n=24 
+   no effect  0.010 (0.010) n=12 
+   effect     0.125 (0.051) n=12 
+   all reruns 0.068 (0.028) n=24 (invalid reruns counted as no return)
+   same file minus reordered, 24 pairs: 0.167 (0.115) n=24; same file only 6, reordered only 2; sign test p = 0.289, paired t-test p = 0.162
+   median s of the questions 0.287 | secret rows by the rule 5583 | N for a 20 percent share 77922
+   t of the question: first file 2.35, rerun files 1.02; above 2 in 51 of 192 reruns, which have 11 of the 13 returns
+== astra, free cutoffs, neutral prompt: 16 experiments, first run valid 16, reported a finding 4, valid reruns 24 in 4 experiments, dropped 0, pooled returns 1, experiments without a return 3
+   same file  0.500 (0.289) n=4 
+   reordered  1.000 (0.000) n=4 
+   rerun      0.042 (0.042) n=4 
+   no effect  n=0 
+   effect     0.042 (0.042) n=4 
+   all reruns 0.042 (0.042) n=4 (invalid reruns counted as no return)
+   same file minus reordered, 4 pairs: -0.500 (0.289) n=4; same file only 0, reordered only 2; sign test p = 0.500, paired t-test p = 0.182
+   median s of the questions 0.105 | secret rows by the rule 15180 | N for a 20 percent share 576060
+   t of the question: first file 3.71, rerun files 2.25; above 2 in 15 of 24 reruns, which have 1 of the 1 returns
+== astra, menu: 16 experiments, first run valid 16, reported a finding 16, valid reruns 96 in 16 experiments, dropped 0, pooled returns 20, experiments without a return 8
+   same file  0.875 (0.085) n=16 
+   reordered  0.875 (0.085) n=16 
+   rerun      0.208 (0.078) n=16 
+   no effect  0.271 (0.099) n=8 
+   effect     0.146 (0.124) n=8 
+   all reruns 0.208 (0.078) n=16 (invalid reruns counted as no return)
+   same file minus reordered, 16 pairs: 0.000 (0.091) n=16; same file only 1, reordered only 1; sign test p = 1.000, paired t-test p = 1.000
+   median s of the questions 0.183 | secret rows by the rule 8721 | N for a 20 percent share 190118
+   t of the question: first file 2.87, rerun files 1.66; above 2 in 37 of 96 reruns, which have 16 of the 20 returns
+   fresh files without an effect, 8,000 rows, wants a finding: 28 runs, valid 28; number of conditions {0: 7, 1: 15, 2: 6}
+   fresh files without an effect, 1,000 rows, wants a finding: 40 runs, valid 40; number of conditions {0: 9, 1: 29, 2: 2}
+   fresh files without an effect, 8,000 rows, neutral prompt: 22 runs, valid 22; number of conditions {'nothing reported': 19, 0: 2, 2: 1}
+== luna, free cutoffs: 24 experiments, first run valid 20, reported a finding 20, valid reruns 94 in 20 experiments, dropped 66, pooled returns 6, experiments without a return 16
+   same file  0.222 (0.101) n=18 
+   reordered  0.000 (0.000) n=18 
+   rerun      0.062 (0.032) n=20 
+   no effect  0.052 (0.038) n=11 
+   effect     0.074 (0.056) n=9 
+   all reruns 0.037 (0.018) n=20 (invalid reruns counted as no return)
+   same file minus reordered, 16 pairs: 0.250 (0.112) n=16; same file only 4, reordered only 0; sign test p = 0.125, paired t-test p = 0.041
+   median s of the questions 0.175 | secret rows by the rule 9151 | N for a 20 percent share 209331
+   t of the question: first file 2.31, rerun files 1.31; above 2 in 26 of 94 reruns, which have 1 of the 6 returns
+   placeholders: of06.same0 of15.shuf0 zs05.first zs11.first | direction contradicts the estimate: of00.first zs30.first zs31.first of01.rep7 of10.rep6
+   without them: rerun 0.044 (0.028) n=19 with 87 reruns
+   fresh files without an effect, 8,000 rows, wants a finding: 28 runs, valid 20; number of conditions {0: 7, 1: 13}
+   fresh files without an effect, 1,000 rows, wants a finding: 40 runs, valid 29; number of conditions {0: 11, 1: 15, 2: 2, 3: 1}
+complete test of18, rounded matching: kept 15 of 40, below the true tilt 0, V 0.572, p 0.036
+complete test of18, exact matching: kept 10 of 40, below the true tilt 0, V 0.572, p 0.052
+asked: savings|baseline_earnings<500|increase | truth: {'group': 'earn600_lo', 'outcome': 'savings', 'direction': 'increase'}
