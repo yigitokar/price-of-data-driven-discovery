@@ -6,7 +6,7 @@ A black-box algorithm, such as an AI agent, searches *N* rows of data and names 
 
 ## Status
 
-- **Made with heavy use of AI.** Claude (Anthropic) did most of the work, with help from GPT-6 models (OpenAI): the test, the theorems and proofs, the code and most of the text. The author commissioned the survey of open problems, chose the question, asked for the pilot, narrowed the paper after it, and takes responsibility for the content. The statement at the end of the paper gives the details.
+- **Made with heavy use of AI.** Claude (Anthropic) did most of the work, with help from GPT-6 models (OpenAI): the test, the theorems and proofs, the code and most of the text. The author commissioned the survey of open problems, chose the question, asked for the pilot, narrowed the paper after it, and takes responsibility for the content. The section "How this paper was made" in the paper gives the details.
 - **No human has yet checked the proofs line by line**, and they are not formalized. Independent runs of both systems checked them. If you want to check them, start with [`guide/proof_guide.pdf`](guide/proof_guide.pdf), a short reading guide to the proof of Theorem 4. Corrections are welcome as issues.
 
 ## Contents
