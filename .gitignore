@@ -8,3 +8,4 @@ paper/log/
 guide/*.aux
 guide/*.log
 guide/*.out
+.lake/
